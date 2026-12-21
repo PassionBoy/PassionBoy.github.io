@@ -91,12 +91,10 @@ button.primary{background:var(--success);border-color:var(--success);color:#fff}
   <div class="gate-box">
     <div class="gate-lock">🔒</div>
     <h2>学习计划 · 访问验证</h2>
-    <p class="gate-hint" id="gate-hint">首次打开请设置口令</p>
+    <p class="gate-hint">请输入访问口令</p>
     <input type="password" id="gate-pw" placeholder="请输入口令" maxlength="32" autocomplete="off">
-    <input type="password" id="gate-pw2" placeholder="请再次输入口令" maxlength="32" autocomplete="off">
-    <button class="primary" id="gate-ok">进入</button>
+    <button class="primary" id="gate-ok">解锁进入</button>
     <div class="gate-msg" id="gate-msg"></div>
-    <div class="gate-foot"><span id="gate-reset">忘记口令？重置</span></div>
   </div>
 </div>
 
@@ -129,30 +127,17 @@ button.primary{background:var(--success);border-color:var(--success);color:#fff}
 </div>
 
 <script>
-/* ---- 访问验证门：口令由使用者自己设置，哈希存本机浏览器 ---- */
+/* ---- 访问验证门：口令哈希写死在源码里，所有访问者共用同一口令 ---- */
 (function(){
-  var HK = 'pm-gate-hash-v1', UK = 'pm-gate-unlocked-v1';
+  var PASSWORD_HASH = 's256:87dea6bb139b07d1855d16f1d6b15d42a6253e6f91c6296d159de319761d45a5';
+  var UK = 'pm-gate-unlocked-v1';
   var gate = document.getElementById('gate');
   var app  = document.getElementById('app');
-  var hint = document.getElementById('gate-hint');
   var pw   = document.getElementById('gate-pw');
-  var pw2  = document.getElementById('gate-pw2');
   var ok   = document.getElementById('gate-ok');
   var msg  = document.getElementById('gate-msg');
-  var rlink= document.getElementById('gate-reset');
-  var stored = localStorage.getItem(HK);
-  var setup = !stored;
 
   try { if (sessionStorage.getItem(UK) === '1'){ gate.style.display='none'; app.style.display='block'; return; } } catch(e){}
-
-  if (setup){
-    hint.textContent = '首次打开请设置口令（至少 4 位），仅保存在你的浏览器';
-    ok.textContent = '设置并进入';
-  } else {
-    hint.textContent = '请输入口令查看学习计划';
-    pw2.style.display = 'none';
-    ok.textContent = '解锁进入';
-  }
 
   function digest(s){
     if (window.crypto && window.crypto.subtle && window.TextEncoder){
@@ -169,27 +154,13 @@ button.primary{background:var(--success);border-color:var(--success);color:#fff}
     msg.textContent = '';
     var v = pw.value.trim();
     if (!v){ msg.textContent = '请输入口令'; return; }
-    if (setup){
-      if (v.length < 4){ msg.textContent = '口令至少 4 位'; return; }
-      if (v !== pw2.value.trim()){ msg.textContent = '两次输入不一致'; return; }
-      digest(v).then(function(h){ localStorage.setItem(HK, h); enter(); });
-    } else {
-      digest(v).then(function(h){
-        if (h === stored){ enter(); }
-        else { msg.textContent = '口令不正确，请重试'; pw.value = ''; }
-      });
-    }
+    digest(v).then(function(h){
+      if (h === PASSWORD_HASH){ enter(); }
+      else { msg.textContent = '口令不正确，请重试'; pw.value = ''; }
+    });
   }
   ok.onclick = submit;
-  [pw, pw2].forEach(function(el){ el.addEventListener('keydown', function(e){ if (e.key === 'Enter') submit(); }); });
-  rlink.onclick = function(){
-    if (!window.confirm('确定重置口令吗？重置后需要重新设置。')) return;
-    localStorage.removeItem(HK);
-    setup = true; stored = null;
-    hint.textContent = '请重新设置口令（至少 4 位）';
-    pw2.style.display = 'block'; ok.textContent = '设置并进入';
-    pw.value = ''; pw2.value = ''; msg.textContent = '';
-  };
+  pw.addEventListener('keydown', function(e){ if (e.key === 'Enter') submit(); });
 })();
 
 /* ---- 原有清单逻辑 ---- */
