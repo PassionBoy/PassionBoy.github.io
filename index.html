@@ -69,11 +69,38 @@ button:hover{border-color:var(--muted)}
 button.primary{background:var(--success);border-color:var(--success);color:#fff}
 .tip{margin-top:26px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
 .tip b{color:var(--text);font-weight:600}
-@media print{.actions,.tip{display:none}body{background:#fff}}
+
+/* ---- 访问验证门 ---- */
+.gate-mask{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:34px 28px;width:100%;max-width:370px;text-align:center;box-shadow:0 14px 44px rgba(0,0,0,.18)}
+.gate-lock{font-size:38px;margin-bottom:10px}
+.gate-box h2{font-size:19px;margin:0 0 8px;font-weight:600}
+.gate-hint{color:var(--muted);font-size:13px;margin:0 0 22px;line-height:1.5}
+.gate-box input{width:100%;padding:11px 13px;margin-bottom:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px}
+.gate-box input:focus{outline:none;border-color:var(--accent)}
+.gate-box button{width:100%;padding:11px;font-size:14px;margin-top:2px}
+.gate-msg{min-height:18px;color:#d1242f;font-size:12.5px;margin-top:10px}
+.gate-foot{margin-top:10px}
+.gate-foot span{color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline}
+@media print{.actions,.tip,.gate-mask{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<div id="gate" class="gate-mask">
+  <div class="gate-box">
+    <div class="gate-lock">🔒</div>
+    <h2>学习计划 · 访问验证</h2>
+    <p class="gate-hint" id="gate-hint">首次打开请设置口令</p>
+    <input type="password" id="gate-pw" placeholder="请输入口令" maxlength="32" autocomplete="off">
+    <input type="password" id="gate-pw2" placeholder="请再次输入口令" maxlength="32" autocomplete="off">
+    <button class="primary" id="gate-ok">进入</button>
+    <div class="gate-msg" id="gate-msg"></div>
+    <div class="gate-foot"><span id="gate-reset">忘记口令？重置</span></div>
+  </div>
+</div>
+
+<div class="wrap" id="app" style="display:none">
   <header>
     <h1>28 天 Python + 高等数学</h1>
     <p class="sub">每天三项：Python 任务 · 高数任务 · 动手练习。勾选即记录，进度自动保存在本机浏览器。</p>
@@ -102,6 +129,70 @@ button.primary{background:var(--success);border-color:var(--success);color:#fff}
 </div>
 
 <script>
+/* ---- 访问验证门：口令由使用者自己设置，哈希存本机浏览器 ---- */
+(function(){
+  var HK = 'pm-gate-hash-v1', UK = 'pm-gate-unlocked-v1';
+  var gate = document.getElementById('gate');
+  var app  = document.getElementById('app');
+  var hint = document.getElementById('gate-hint');
+  var pw   = document.getElementById('gate-pw');
+  var pw2  = document.getElementById('gate-pw2');
+  var ok   = document.getElementById('gate-ok');
+  var msg  = document.getElementById('gate-msg');
+  var rlink= document.getElementById('gate-reset');
+  var stored = localStorage.getItem(HK);
+  var setup = !stored;
+
+  try { if (sessionStorage.getItem(UK) === '1'){ gate.style.display='none'; app.style.display='block'; return; } } catch(e){}
+
+  if (setup){
+    hint.textContent = '首次打开请设置口令（至少 4 位），仅保存在你的浏览器';
+    ok.textContent = '设置并进入';
+  } else {
+    hint.textContent = '请输入口令查看学习计划';
+    pw2.style.display = 'none';
+    ok.textContent = '解锁进入';
+  }
+
+  function digest(s){
+    if (window.crypto && window.crypto.subtle && window.TextEncoder){
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+        return 's256:' + Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    var h = 5381;
+    for (var i=0;i<s.length;i++){ h = (((h<<5)+h) ^ s.charCodeAt(i)) >>> 0; }
+    return Promise.resolve('h:' + h.toString(16));
+  }
+  function enter(){ try{ sessionStorage.setItem(UK,'1'); }catch(e){} gate.style.display='none'; app.style.display='block'; }
+  function submit(){
+    msg.textContent = '';
+    var v = pw.value.trim();
+    if (!v){ msg.textContent = '请输入口令'; return; }
+    if (setup){
+      if (v.length < 4){ msg.textContent = '口令至少 4 位'; return; }
+      if (v !== pw2.value.trim()){ msg.textContent = '两次输入不一致'; return; }
+      digest(v).then(function(h){ localStorage.setItem(HK, h); enter(); });
+    } else {
+      digest(v).then(function(h){
+        if (h === stored){ enter(); }
+        else { msg.textContent = '口令不正确，请重试'; pw.value = ''; }
+      });
+    }
+  }
+  ok.onclick = submit;
+  [pw, pw2].forEach(function(el){ el.addEventListener('keydown', function(e){ if (e.key === 'Enter') submit(); }); });
+  rlink.onclick = function(){
+    if (!window.confirm('确定重置口令吗？重置后需要重新设置。')) return;
+    localStorage.removeItem(HK);
+    setup = true; stored = null;
+    hint.textContent = '请重新设置口令（至少 4 位）';
+    pw2.style.display = 'block'; ok.textContent = '设置并进入';
+    pw.value = ''; pw2.value = ''; msg.textContent = '';
+  };
+})();
+
+/* ---- 原有清单逻辑 ---- */
 var KEY = 'pymath-plan-2026';
 var plan = [
   {week:'第 1 周 · 打地基', days:[
