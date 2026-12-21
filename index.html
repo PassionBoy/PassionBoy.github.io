@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>28天 Python + 高数 学习计划</title>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="password.js"></script>
 <style>
 :root{
   --bg:#f5f6f8; --card:#ffffff; --text:#1f2328; --muted:#656d76;
@@ -127,9 +128,9 @@ button.primary{background:var(--success);border-color:var(--success);color:#fff}
 </div>
 
 <script>
-/* ---- 访问验证门：口令哈希写死在源码里，所有访问者共用同一口令 ---- */
+/* ---- 访问验证门：口令哈希放在独立 password.js，换口令只改那个文件 ---- */
 (function(){
-  var PASSWORD_HASH = 's256:87dea6bb139b07d1855d16f1d6b15d42a6253e6f91c6296d159de319761d45a5';
+  var PASSWORD_HASH = window.PASSWORD_HASH || '';
   var UK = 'pm-gate-unlocked-v1';
   var gate = document.getElementById('gate');
   var app  = document.getElementById('app');
