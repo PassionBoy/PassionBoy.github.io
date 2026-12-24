@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第 1 章 函数与极限 · 高等数学详尽讲义</title>
+<link rel="stylesheet" href="style.css">
+<script src="password.js"></script>
+<script src="gate.js"></script>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand"><a href="index.html">高等数学详尽讲义</a></div>
+  <div class="brand-sub">Vol.1 单变量微积分</div>
+  <div class="prog">章节进度 <b id="cnt">0 / 5</b><div class="bar"><i id="bar"></i></div></div>
+  <div class="grp">总览</div>
+  <a href="index.html">课程总目录</a>
+  <div class="grp">第一卷 · 单变量微积分</div>
+  <a href="ch01_limit.html" class="active">第 1 章 函数与极限</a>
+  <a href="ch02_derivative.html">第 2 章 导数与微分</a>
+  <a href="ch03_application.html">第 3 章 中值定理与导数应用</a>
+  <a href="ch04_indefinite.html">第 4 章 不定积分</a>
+  <a href="ch05_definite.html">第 5 章 定积分及其应用</a>
+  <div class="grp">本章目录</div>
+  <a href="#s1" class="sub">1.1 映射与函数</a>
+  <a href="#s2" class="sub">1.2 数列的极限</a>
+  <a href="#s3" class="sub">1.3 函数的极限</a>
+  <a href="#s4" class="sub">1.4 极限运算法则</a>
+  <a href="#s5" class="sub">1.5 存在准则与重要极限</a>
+  <a href="#s6" class="sub">1.6 无穷小与无穷大</a>
+  <a href="#s7" class="sub">1.7 连续性与间断点</a>
+  <a href="#s8" class="sub">1.8 闭区间连续函数性质</a>
+  <a href="#s9" class="sub">例题精解</a>
+  <a href="#s10" class="sub">Python 验证</a>
+  <a href="#s11" class="sub">课后习题</a>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">总目录</a> / 第 1 章</div>
+<div class="hero">
+  <div class="kicker">CHAPTER 01</div>
+  <h1>函数与极限</h1>
+  <p>整个高等数学的地基。本章的核心不是记公式，而是把"无限靠近"从画面变成能精确计算与证明的语言。</p>
+</div>
+
+<h2 id="s1">1.1 映射与函数</h2>
+<div class="box def">
+  <div class="k">定义 1.1 · 函数</div>
+  <p>设 <code>D</code> 是实数集的一个子集。若对 <code>D</code> 中<b>每一个</b> <code>x</code>，按照某个确定的法则 <code>f</code>，都有<b>唯一确定</b>的实数 <code>y</code> 与之对应，则称 <code>f</code> 为定义在 <code>D</code> 上的<b>函数</b>，记作 <code>y = f(x), x ∈ D</code>。</p>
+  <p><code>D</code> 称<b>定义域</b>，<code>f(D) = {f(x) | x ∈ D}</code> 称<b>值域</b>。</p>
+</div>
+<p><b>Java 对照：</b><code>double f(double x)</code> 里，<code>double</code> 是参数类型（≈定义域约束），<code>return</code> 是对应法则，返回类型是值域约束。区别只在数学允许定义域是任意集合（如 <code>[0,1] ∪ (2,+∞)</code>），而 Java 用 <code>if</code> 手动校验。</p>
+<div class="box warn">
+  <div class="k">"唯一确定"是精髓</div>
+  <p>一个 <code>x</code> 只能对应一个 <code>y</code>，但多个 <code>x</code> 可以对应同一个 <code>y</code>。<code>y = x²</code> 是函数（<code>x=2</code> 和 <code>x=-2</code> 都给 4，没问题）；<code>y² = x</code> 在 <code>x&gt;0</code> 时不是函数（一个 x 对应 ±√x 两个值）。</p>
+</div>
+
+<h3>函数的四大特性</h3>
+<table>
+  <tr><th>特性</th><th>精确定义</th><th>图像特征</th></tr>
+  <tr><td>有界性</td><td>∃M&gt;0，使 ∀x∈D 有 |f(x)| ≤ M</td><td>图像夹在 y=±M 两条水平线之间</td></tr>
+  <tr><td>单调性</td><td>∀x₁&lt;x₂∈I，f(x₁)&lt;f(x₂)（增）或 &gt;（减）</td><td>从左到右上升 / 下降</td></tr>
+  <tr><td>奇偶性</td><td>定义域关于原点对称；f(−x)=f(x) 偶，f(−x)=−f(x) 奇</td><td>偶关于 y 轴对称，奇关于原点对称</td></tr>
+  <tr><td>周期性</td><td>∃T≠0，使 ∀x 有 f(x+T)=f(x)（且 x+T∈D）</td><td>每隔 T 重复一次</td></tr>
+</table>
+
+<h3>复合函数与反函数</h3>
+<p><b>复合</b>：<code>y = f(u), u = g(x)</code> 且 <code>g(D) ⊂ D_f</code>，则 <code>y = f(g(x))</code>。注意<b>值域要落进外层定义域</b>，就像 Java 方法返回值类型必须匹配下一个方法的形参类型。</p>
+<p><b>反函数</b>：若 <code>y = f(x)</code> 是<b>严格单调</b>的，则存在反函数 <code>x = f⁻¹(y)</code>。图像关于直线 <code>y = x</code> 对称。<code>arcsin x</code> 是 <code>sin x</code> 在 <code>[−π/2, π/2]</code> 上限制后的反函数——必须先限制单调区间，否则不唯一。</p>
+
+<h3>基本初等函数（5 类）</h3>
+<ol>
+  <li><b>幂函数</b> <code>y = x<sup>μ</sup></code>（μ∈ℝ）</li>
+  <li><b>指数函数</b> <code>y = a<sup>x</sup></code>（a&gt;0, a≠1），特别地 <code>e<sup>x</sup></code></li>
+  <li><b>对数函数</b> <code>y = log<sub>a</sub>x</code>，特别地 <code>ln x = log<sub>e</sub>x</code></li>
+  <li><b>三角函数</b> <code>sin x, cos x, tan x, cot x, sec x, csc x</code></li>
+  <li><b>反三角函数</b> <code>arcsin x, arccos x, arctan x, arccot x</code></li>
+</ol>
+<p class="mini">由这 5 类经有限次四则运算与复合得到的函数称<b>初等函数</b>，它们是高数主要研究对象。分段函数一般不是初等函数（如符号函数 <code>sgn x</code>、取整函数 <code>[x]</code>）。</p>
+
+<h2 id="s2">1.2 数列的极限</h2>
+<div class="box intu">
+  <div class="k">直觉</div>
+  <p>数列 <code>{a<sub>n</sub>} = a₁, a₂, a₃, ...</code> 的极限是 <code>L</code>，意思是：<b>n 越大，a<sub>n</sub> 和 L 的距离可以要多小有多小</b>。比如 <code>1/n</code> 越来越贴近 0。</p>
+</div>
+<div class="box def">
+  <div class="k">定义 1.2 · ε-N 定义</div>
+  <p>设 <code>{a<sub>n</sub>}</code> 为数列，<code>L</code> 为常数。若<b>对任意给定的 ε &gt; 0，总存在正整数 N，使得当 n &gt; N 时恒有 |a<sub>n</sub> − L| &lt; ε</b>，则称数列 <code>{a<sub>n</sub>}</code> 收敛于 <code>L</code>，记作 <code>lim<sub>n→∞</sub> a<sub>n</sub> = L</code>。</p>
+</div>
+<div class="box proof">
+  <div class="k">证明思路 · 怎么"找 N"</div>
+  <p>解不等式 <code>|a<sub>n</sub> − L| &lt; ε</code>，把 <code>n</code> 解出来，得到一个形如 <code>n &gt; φ(ε)</code> 的条件，取 <code>N = [φ(ε)]</code>（向下取整）即可。<b>ε 是任意给定的，N 依赖于 ε</b>，ε 越小 N 通常越大。</p>
+</div>
+<div class="ex">
+  <div class="q">例 1.1 · 用 ε-N 定义证明 lim(n→∞) (2n+1)/(n+1) = 2</div>
+  <div class="sol"><b>分析：</b>先猜极限：分子分母同除 n，得 <code>(2+1/n)/(1+1/n) → 2</code>。</div>
+  <div class="sol"><b>证明：</b>任给 ε &gt; 0，考察
+    <div class="formula">| (2n+1)/(n+1) − 2 | = | (2n+1−2n−2)/(n+1) | = 1/(n+1)</div>
+    要使 <code>1/(n+1) &lt; ε</code>，只需 <code>n + 1 &gt; 1/ε</code>，即 <code>n &gt; 1/ε − 1</code>。<br>
+    取 <code>N = [1/ε] + 1</code>（正整数），则当 <code>n &gt; N</code> 时，<code>n + 1 &gt; 1/ε</code>，故 <code>|(2n+1)/(n+1) − 2| &lt; ε</code>。∎</div>
+  <div class="ans"><b>要点：</b>不需要求出"最小"的 N，只要找到一个能保证不等式的 N 就够。这是 ε-N 证明最省力的写法。</div>
+</div>
+<div class="box thm">
+  <div class="k">定理 1.1 · 收敛数列的性质</div>
+  <ol>
+    <li><b>唯一性</b>：收敛数列的极限唯一。（反证：若有两个极限 L₁&lt;L₂，取 ε=(L₂−L₁)/3 会矛盾）</li>
+    <li><b>有界性</b>：收敛数列必有界。注意逆命题不成立：<code>(−1)<sup>n</sup></code> 有界但不收敛。</li>
+    <li><b>保号性</b>：若 <code>lim a<sub>n</sub> = L &gt; 0</code>，则存在 N，当 n&gt;N 时 <code>a<sub>n</sub> &gt; 0</code>。</li>
+    <li><b>子列一致性</b>：收敛数列的任一子列也收敛且极限相同。推论：若某两个子列极限不同，原数列必发散（如 <code>(−1)<sup>n</sup></code> 的奇偶子列分别趋于 1 和 −1）。</li>
+  </ol>
+</div>
+
+<h2 id="s3">1.3 函数的极限</h2>
+<h3>情形一：x → ∞</h3>
+<div class="box def">
+  <div class="k">定义 1.3</div>
+  <p>∀ε&gt;0，∃X&gt;0，使当 <code>|x| &gt; X</code> 时恒有 <code>|f(x) − L| &lt; ε</code>，则 <code>lim<sub>x→∞</sub> f(x) = L</code>。</p>
+  <p>把 <code>|x| &gt; X</code> 换成 <code>x &gt; X</code> 得 <code>x→+∞</code>；换成 <code>x &lt; −X</code> 得 <code>x→−∞</code>。</p>
+</div>
+<div class="box thm">
+  <div class="k">定理 1.2 · x→∞ 与数列极限的关系（Heine 归结原则）</div>
+  <p><code>lim<sub>x→∞</sub> f(x) = L</code> ⟺ 对任何趋于 ∞ 的数列 <code>{x<sub>n</sub>}</code>，都有 <code>lim<sub>n→∞</sub> f(x<sub>n</sub>) = L</code>。</p>
+  <p class="mini"><b>用途：</b>证明某函数极限不存在时，只需找两个趋于 ∞ 的数列使函数值趋于不同结果。例：<code>lim<sub>x→∞</sub> sin x</code> 不存在，取 <code>x<sub>n</sub> = nπ</code> 得 0，取 <code>x<sub>n</sub> = 2nπ + π/2</code> 得 1。</p>
+</div>
+
+<h3>情形二：x → x₀（本书最关键的定义）</h3>
+<div class="box def">
+  <div class="k">定义 1.4 · ε-δ 定义</div>
+  <p>设 <code>f(x)</code> 在 <code>x₀</code> 的某个<b>去心邻域</b> <code>0 &lt; |x − x₀| &lt; δ₀</code> 内有定义。∀ε&gt;0，∃δ&gt;0（δ ≤ δ₀），使当 <code>0 &lt; |x − x₀| &lt; δ</code> 时恒有 <code>|f(x) − L| &lt; ε</code>，则 <code>lim<sub>x→x₀</sub> f(x) = L</code>。</p>
+</div>
+<div class="box intu">
+  <div class="k">为什么要写 0 &lt; |x − x₀|？</div>
+  <p>因为求极限时<b>根本不关心 x = x₀ 那一点</b>。函数可以在 x₀ 无定义，或者 f(x₀) 等于别的值，都不影响极限。这就是上一章"可去间断"的根源。</p>
+  <p>反过来看 Java：<code>limit</code> 只关心"从旁边逼近"的行为，<code>f(x₀)</code> 是"实际调用"，两者可以不同。</p>
+</div>
+<div class="ex">
+  <div class="q">例 1.2 · 用 ε-δ 定义证明 lim(x→3) (x²−9)/(x−3) = 6</div>
+  <div class="sol"><b>化简：</b>当 <code>x ≠ 3</code> 时，<code>(x²−9)/(x−3) = (x−3)(x+3)/(x−3) = x+3</code>。</div>
+  <div class="sol"><b>证明：</b>任给 ε&gt;0，要 <code>|(x+3) − 6| = |x−3| &lt; ε</code>。直接取 <code>δ = ε</code>，则当 <code>0 &lt; |x−3| &lt; δ</code> 时不等式成立。∎</div>
+  <div class="ans"><b>注意：</b>虽然原式在 x=3 无定义（0/0），但极限存在且等于 6。<b>能约掉导致 0/0 的因子，是求极限第一招。</b></div>
+</div>
+<div class="ex">
+  <div class="q">例 1.3 · 证明 lim(x→2) x² = 4（稍复杂，需控制范围）</div>
+  <div class="sol"><b>分析：</b><code>|x² − 4| = |x+2|·|x−2|</code>。要控制这个乘积，先给 <code>|x−2|</code> 一个上界限制。</div>
+  <div class="sol"><b>证明：</b>先限定 <code>δ ≤ 1</code>，则 <code>|x−2| &lt; 1 ⟹ 1 &lt; x &lt; 3 ⟹ |x+2| &lt; 5</code>。<br>
+    于是 <code>|x²−4| = |x+2||x−2| &lt; 5|x−2|</code>。要它 &lt; ε，只需 <code>|x−2| &lt; ε/5</code>。<br>
+    取 <code>δ = min(1, ε/5)</code>，则当 <code>0&lt;|x−2|&lt;δ</code> 时 <code>|x²−4| &lt; ε</code>。∎</div>
+  <div class="ans"><b>套路：</b>遇到乘积型，先"预设 δ ≤ 1"把其中一个因子界住，再解另一个因子。这是 ε-δ 证明的通用手法。</div>
+</div>
+
+<h3>单侧极限（左右极限）</h3>
+<div class="box def">
+  <div class="k">定义 1.5</div>
+  <p><code>lim<sub>x→x₀⁻</sub> f(x) = A</code>：∀ε&gt;0，∃δ&gt;0，当 <code>x₀−δ &lt; x &lt; x₀</code> 时 <code>|f(x)−A| &lt; ε</code>（左极限，记作 <code>f(x₀⁻)</code>）。<br>
+  <code>lim<sub>x→x₀⁺</sub> f(x) = B</code>：把区间换成 <code>x₀ &lt; x &lt; x₀+δ</code>（右极限，记作 <code>f(x₀⁺)</code>）。</p>
+</div>
+<div class="box thm">
+  <div class="k">定理 1.3 · 极限存在的充要条件</div>
+  <p><code>lim<sub>x→x₀</sub> f(x) = L</code> ⟺ <code>f(x₀⁻) = f(x₀⁺) = L</code>。</p>
+  <p class="mini"><b>例：</b><code>f(x) = |x|/x</code> 在 x=0：左极限 −1，右极限 +1，不相等 → 极限不存在。分段函数在分界点必须用这条定理检验。</p>
+</div>
+
+<h2 id="s4">1.4 极限运算法则</h2>
+<div class="box thm">
+  <div class="k">定理 1.4 · 四则运算</div>
+  <p>设 <code>lim f(x) = A</code>，<code>lim g(x) = B</code>（同一极限过程），则</p>
+  <div class="formula">
+    lim[f(x) ± g(x)] = A ± B &nbsp;|&nbsp; lim[f(x)·g(x)] = A·B &nbsp;|&nbsp; lim[f(x)/g(x)] = A/B (B ≠ 0)
+  </div>
+  <p class="mini"><b>前提必须成立：</b>两个极限都要存在；除法还要求分母极限非零。定理的证明用 ε-δ 直接估计，例如加法用三角不等式 <code>|f+g−A−B| ≤ |f−A|+|g−B| &lt; ε/2 + ε/2 = ε</code>。</p>
+</div>
+<div class="box thm">
+  <div class="k">定理 1.5 · 复合函数求极限</div>
+  <p>若 <code>lim<sub>u→u₀</sub> f(u) = A</code>，<code>lim<sub>x→x₀</sub> g(x) = u₀</code>，且在 <code>x₀</code> 某去心邻域内 <code>g(x) ≠ u₀</code>（或 f 在 u₀ 连续），则 <code>lim<sub>x→x₀</sub> f(g(x)) = A</code>。</p>
+  <p class="mini">那个 <code>g(x) ≠ u₀</code> 条件容易被忽略，正是为了保证不取到外层函数的"问题点"。</p>
+</div>
+<h3>有理函数 lim<sub>x→∞</sub> 的通用结论</h3>
+<div class="formula">
+  lim<sub>x→∞</sub> (a₀x<sup>n</sup>+a₁x<sup>n−1</sup>+...+a<sub>n</sub>) / (b₀x<sup>m</sup>+b₁x<sup>m−1</sup>+...+b<sub>m</sub>)
+  = { a₀/b₀ (n=m); 0 (n&lt;m); ∞ (n&gt;m) }
+  <span class="note">做法：分子分母同除最高次幂 x<sup>max(n,m)</sup>，除最高次项外全部 → 0。</span>
+</div>
+
+<h2 id="s5">1.5 极限存在准则与两个重要极限</h2>
+<div class="box thm">
+  <div class="k">准则 I · 夹逼准则（Squeeze）</div>
+  <p>若在某去心邻域内 <code>g(x) ≤ f(x) ≤ h(x)</code>，且 <code>lim g(x) = lim h(x) = L</code>，则 <code>lim f(x) = L</code>。数列版本同理。</p>
+</div>
+<div class="ex">
+  <div class="q">例 1.4 · 求 lim(n→∞) [1/√(n²+1) + 1/√(n²+2) + ... + 1/√(n²+n)]</div>
+  <div class="sol"><b>放缩：</b>共有 n 项，最大项 <code>1/√(n²+1)</code>，最小项 <code>1/√(n²+n)</code>，故
+    <div class="formula">n/√(n²+n) ≤ S<sub>n</sub> ≤ n/√(n²+1)</div>
+    两端同除 n 并令 n→∞：<code>n/√(n²+n) = 1/√(1+1/n) → 1</code>，<code>n/√(n²+1) → 1</code>。</div>
+  <div class="ans">由夹逼准则，<b>原式 = 1</b>。</div>
+</div>
+<div class="box thm">
+  <div class="k">准则 II · 单调有界准则</div>
+  <p><b>单调增加且有上界</b>的数列必有极限；<b>单调减少且有下界</b>的数列必有极限。</p>
+  <p class="mini">这是实数完备性的体现。用它可证明 e 的存在：令 <code>a<sub>n</sub> = (1+1/n)<sup>n</sup></code>，用二项式展开可证 <code>a<sub>n</sub></code> 单调增且 <code>a<sub>n</sub> &lt; 3</code>，故极限存在，定义为 <code>e</code>。</p>
+</div>
+<div class="box thm">
+  <div class="k">两个重要极限</div>
+  <div class="formula">
+    ① lim<sub>x→0</sub> sin(x)/x = 1 &nbsp;&nbsp;&nbsp;&nbsp; ② lim<sub>x→∞</sub> (1 + 1/x)<sup>x</sup> = e
+  </div>
+  <p><b>① 的证明（夹逼）：</b>当 <code>0 &lt; x &lt; π/2</code> 时单位圆中面积关系 <code>½ sin x &lt; ½ x &lt; ½ tan x</code>（三角形 &lt; 扇形 &lt; 大三角形），即 <code>cos x &lt; sin x / x &lt; 1</code>。因 <code>lim cos x = 1</code>，夹逼得结论。由偶性推广到 x→0⁻。</p>
+  <p><b>② 的变形：</b><code>lim<sub>x→0</sub> (1+x)<sup>1/x</sup> = e</code>；一般地 <code>lim (1+□)<sup>1/□</sup> = e</code>（□→0），<code>lim (1 + a/x)<sup>bx</sup> = e<sup>ab</sup></code>。</p>
+</div>
+<div class="ex">
+  <div class="q">例 1.5 · 求 lim(x→0) tan x / x 与 lim(x→0) (1+3x)<sup>2/x</sup></div>
+  <div class="sol">① <code>tan x / x = (sin x / x) · (1/cos x) → 1 · 1 = 1</code>。</div>
+  <div class="sol">② 令 <code>t = 3x</code>，则 <code>2/x = 6/(3x) = 6/t</code>，原式 <code>= lim<sub>t→0</sub> (1+t)<sup>6/t</sup> = [lim (1+t)<sup>1/t</sup>]<sup>6</sup> = e<sup>6</sup></code>。</div>
+  <div class="ans"><b>答案：</b><b>1</b> 与 <b>e⁶</b>。</div>
+</div>
+
+<h2 id="s6">1.6 无穷小与无穷大</h2>
+<div class="box def">
+  <div class="k">定义 1.6</div>
+  <p>若 <code>lim f(x) = 0</code>，称 <code>f(x)</code> 为该极限过程中的<b>无穷小</b>（注意：它是"趋近 0 的变量"，不是"很小的常数"，0 本身是唯一可作为无穷小的常数）。<br>
+  若 ∀M&gt;0 在相应邻域内 <code>|f(x)| &gt; M</code>，称 <code>f(x)</code> 为<b>无穷大</b>，记作 <code>lim f(x) = ∞</code>。</p>
+</div>
+<div class="box thm">
+  <div class="k">定理 1.6 · 无穷小与无穷大的关系</div>
+  <p>在同一过程中，若 <code>f(x) → ∞</code>，则 <code>1/f(x) → 0</code>；若 <code>f(x) → 0</code> 且 <code>f(x) ≠ 0</code>，则 <code>1/f(x) → ∞</code>。</p>
+</div>
+<h3>无穷小的阶（比较"谁趋近 0 更快"）</h3>
+<p>设 <code>α, β</code> 都是同一过程的无穷小：</p>
+<table>
+  <tr><th>关系</th><th>定义（看 β/α 的极限）</th><th>记号</th></tr>
+  <tr><td>高阶</td><td>lim β/α = 0（β 趋于 0 更快）</td><td>β = o(α)</td></tr>
+  <tr><td>同阶</td><td>lim β/α = c ≠ 0</td><td>β = O(α)</td></tr>
+  <tr><td>等价</td><td>lim β/α = 1</td><td>α ~ β</td></tr>
+  <tr><td>k 阶</td><td>lim β/α<sup>k</sup> = c ≠ 0</td><td>β 是 α 的 k 阶无穷小</td></tr>
+</table>
+<div class="box tip">
+  <div class="k">等价无穷小替换 —— 求极限最实用的武器</div>
+  <p>当 <code>x → 0</code> 时：<code>sin x ~ tan x ~ arcsin x ~ arctan x ~ ln(1+x) ~ e<sup>x</sup>−1 ~ x</code>；<code>1−cos x ~ x²/2</code>；<code>(1+x)<sup>α</sup>−1 ~ αx</code>；<code>x − sin x ~ x³/6</code>；<code>tan x − x ~ x³/3</code>。</p>
+  <p><b>使用规则：</b>只能在<b>乘除因子</b>中整体替换，<b>加减中不能随便替换</b>（会丢掉高阶项导致错误）。例：<code>lim (tan x − sin x)/x³</code> 不能把 tan x、sin x 都换成 x（会得到 0，错！），正解见例 1.6。</p>
+</div>
+<div class="ex">
+  <div class="q">例 1.6 · 求 lim(x→0) (tan x − sin x) / x³</div>
+  <div class="sol"><b>错误做法：</b>把 tan x ~ x、sin x ~ x 代进去得 0/x³ = 0，错在加减抵消时高阶项不能丢。</div>
+  <div class="sol"><b>正确：</b><code>tan x − sin x = sin x (1/cos x − 1) = sin x · (1−cos x)/cos x</code>。<br>
+    当 x→0 时 <code>sin x ~ x</code>，<code>1−cos x ~ x²/2</code>，<code>cos x → 1</code>，故
+    <div class="formula">lim (tan x − sin x)/x³ = lim [x · (x²/2) / 1] / x³ = 1/2</div></div>
+  <div class="ans"><b>答案：1/2</b>。口诀：先恒等变形化为乘积，再替换等价无穷小。</div>
+</div>
+
+<h2 id="s7">1.7 连续性与间断点</h2>
+<div class="box def">
+  <div class="k">定义 1.7 · 连续</div>
+  <p>设 <code>f(x)</code> 在 <code>x₀</code> 某邻域有定义。若 <code>lim<sub>x→x₀</sub> f(x) = f(x₀)</code>，称 <code>f</code> 在 <code>x₀</code> <b>连续</b>。</p>
+  <p>等价写法（增量形式）：<code>lim<sub>Δx→0</sub> [f(x₀+Δx) − f(x₀)] = 0</code>，即 <code>Δy → 0</code>。</p>
+</div>
+<p><b>三个条件缺一不可：</b>① <code>f(x₀)</code> 有定义；② <code>lim<sub>x→x₀</sub> f(x)</code> 存在；③ 两者相等。<br>
+<b>左连续</b>：<code>f(x₀⁻) = f(x₀)</code>；<b>右连续</b>：<code>f(x₀⁺) = f(x₀)</code>。在 <code>x₀</code> 连续 ⟺ 同时左连续且右连续。</p>
+
+<h3>间断点的完整分类</h3>
+<p>若上述三条件之一不满足，称 <code>x₀</code> 为<b>间断点</b>。按左右极限是否存在分为两大类：</p>
+<table>
+  <tr><th>大类</th><th>类型</th><th>判定</th><th>例子</th></tr>
+  <tr><td rowspan="2">第一类<br>（左右极限都存在）</td><td>可去间断</td><td>f(x₀⁻) = f(x₀⁺) ≠ f(x₀) 或 f(x₀) 无定义</td><td>sin x / x 在 x=0；补 f(0)=1 即连续</td></tr>
+  <tr><td>跳跃间断</td><td>f(x₀⁻) ≠ f(x₀⁺)（左右极限差称"跳跃度"）</td><td>|x|/x 在 x=0；分段函数分界点</td></tr>
+  <tr><td rowspan="2">第二类<br>（至少一个单侧极限不存在）</td><td>无穷间断</td><td>至少一侧趋于 ∞</td><td>1/x 在 x=0；tan x 在 x=π/2</td></tr>
+  <tr><td>振荡间断</td><td>极限在两值间无限振荡</td><td>sin(1/x) 在 x=0</td></tr>
+</table>
+<div class="box tip">
+  <div class="k">连续函数的运算</div>
+  <p>连续函数的和差积商（分母不为 0）、复合、反函数（严格单调连续）都连续。<b>一切初等函数在其定义区间内都连续</b>——这条结论让后面求连续函数的极限变成"直接代入"。</p>
+</div>
+
+<h2 id="s8">1.8 闭区间上连续函数的三大定理</h2>
+<p>前提都是 <code>f(x)</code> 在<b>闭区间 [a,b] 上连续</b>——注意"闭"字，开区间上不一定成立（如 <code>1/x</code> 在 (0,1) 连续但无界）。</p>
+<div class="box thm">
+  <div class="k">定理 1.7 · 有界性与最大值最小值定理</div>
+  <p>在 [a,b] 上连续的函数必有界，且必能取到最大值 M 和最小值 m。</p>
+</div>
+<div class="box thm">
+  <div class="k">定理 1.8 · 介值定理（IVT）</div>
+  <p>设 <code>f</code> 在 [a,b] 连续，<code>m = min f, M = max f</code>。则对任意 <code>c ∈ [m, M]</code>，至少存在一点 <code>ξ ∈ [a,b]</code> 使 <code>f(ξ) = c</code>。</p>
+  <p class="mini"><b>推论（零点定理）：</b>若 <code>f(a)·f(b) &lt; 0</code>（端点异号），则 ∃ξ∈(a,b) 使 <code>f(ξ) = 0</code>。这是二分法求方程根的理论依据，和 Java 里写二分查找一模一样。</p>
+</div>
+<div class="ex">
+  <div class="q">例 1.7 · 证明方程 x³ − 4x + 1 = 0 在 (0,1) 内至少有一实根</div>
+  <div class="sol">令 <code>f(x) = x³ − 4x + 1</code>，它是多项式，在 [0,1] 上连续。<br>
+    <code>f(0) = 1 &gt; 0</code>，<code>f(1) = 1 − 4 + 1 = −2 &lt; 0</code>，端点异号。</div>
+  <div class="ans">由零点定理，∃ξ∈(0,1) 使 f(ξ)=0。∎</div>
+</div>
+
+<h2 id="s9">例题精解</h2>
+<div class="ex">
+  <div class="q">例 1.8 · 求 lim(x→0) (e<sup>x</sup> − 1) / x · 并求 lim(x→0) (e<sup>3x</sup> − 1) / sin(2x)</div>
+  <div class="sol">① 令 <code>t = e<sup>x</sup> − 1 → 0</code>，则 <code>x = ln(1+t)</code>，原式 <code>= lim<sub>t→0</sub> t/ln(1+t) = 1</code>（因 ln(1+t) ~ t）。</div>
+  <div class="sol">② 用等价无穷小：<code>e<sup>3x</sup>−1 ~ 3x</code>，<code>sin(2x) ~ 2x</code>，故原式 <code>= lim 3x/(2x) = 3/2</code>。</div>
+  <div class="ans"><b>答案：1，3/2</b>。</div>
+</div>
+<div class="ex">
+  <div class="q">例 1.9 · 求 lim(x→∞) ((2x+3)/(2x+1))<sup>x+1</sup></div>
+  <div class="sol">先凑 1+□ 形式：<code>(2x+3)/(2x+1) = 1 + 2/(2x+1)</code>。令 <code>t = 2/(2x+1) → 0</code>，则 <code>x+1 = (2/t + 1)/2 + 1 = 1/t + 3/2</code>。</div>
+  <div class="sol">原式 <code>= lim<sub>t→0</sub> (1+t)<sup>1/t + 3/2</sup> = lim (1+t)<sup>1/t</sup> · lim (1+t)<sup>3/2</sup> = e · 1 = e</code>。</div>
+  <div class="ans"><b>答案：e</b>。1<sup>∞</sup> 型极限一律往 <code>(1+□)<sup>1/□</sup> → e</code> 凑。</div>
+</div>
+<div class="ex">
+  <div class="q">例 1.10 · 讨论 f(x) = { x·sin(1/x), x ≠ 0；0, x = 0 } 在 x=0 的连续性</div>
+  <div class="sol"><code>|x·sin(1/x)| ≤ |x| → 0</code>，由夹逼准则 <code>lim<sub>x→0</sub> x·sin(1/x) = 0</code>。</div>
+  <div class="sol">而 <code>f(0) = 0</code>，极限值 = 函数值，故在 x=0 <b>连续</b>。</div>
+  <div class="ans"><b>对比：</b><code>sin(1/x)</code>（不乘 x）在 x=0 是<b>振荡间断</b>（第二类）；乘了 x 之后被"压"到 0，变成连续。这个例子说明：<b>有界函数 × 无穷小 = 无穷小</b>。</div>
+</div>
+
+<h2 id="s10">Python 验证</h2>
+<pre><code># ch01_verify.py —— 用数值与符号计算核对本章结论
+import math, sympy as sp
+
+x = sp.Symbol('x')
+print("1) 极限:", sp.limit((x**2 - 9)/(x - 3), x, 3))          # 6
+print("2) 重要极限 sin(x)/x:", sp.limit(sp.sin(x)/x, x, 0))    # 1
+print("3) (1+3x)^(2/x):", sp.limit((1+3*x)**(2/x), x, 0))     # exp(6)
+print("4) (tan x - sin x)/x^3:", sp.limit((sp.tan(x)-sp.sin(x))/x**3, x, 0))  # 1/2
+print("5) 2次重要极限:", sp.limit((1+1/x)**x, x, sp.oo))      # E
+
+# 数值感受左右极限不相等
+for d in [0.1, 0.01, 0.001]:
+    print(f"   |x|/x at x=-{d}: {-abs(-d)/abs(-d):.0f}, at x=+{d}: {abs(d)/abs(d):.0f}")
+
+# 二分法求零点（零点定理的算法实现）
+def bisect(f, a, b, tol=1e-9):
+    assert f(a) * f(b) &lt; 0
+    while b - a &gt; tol:
+        m = (a + b) / 2
+        if f(m) == 0: return m
+        if f(a) * f(m) &lt; 0: b = m
+        else: a = m
+    return (a + b) / 2
+print("6) x^3-4x+1=0 在(0,1)的根:", bisect(lambda t: t**3 - 4*t + 1, 0, 1))</code></pre>
+
+<h2 id="s11">课后习题</h2>
+<details class="exercise"><summary>1. 求 f(x) = ln(x−1) / √(x−3) 的定义域</summary><div class="ans">需 x−1&gt;0 且 x−3&gt;0（分母且偶次根号）⟹ <b>x &gt; 3</b>，即 (3, +∞)。</div></details>
+<details class="exercise"><summary>2. 用 ε-N 定义证明 lim(n→∞) (n+1)/(2n+1) = 1/2</summary><div class="ans">|(n+1)/(2n+1) − 1/2| = |(2n+2−2n−1)/(2(2n+1))| = 1/(4n+2) &lt; 1/(4n)。给定 ε&gt;0，取 N = [1/(4ε)]+1，当 n&gt;N 时 1/(4n) &lt; ε。∎</div></details>
+<details class="exercise"><summary>3. 求 lim(x→∞) (3x²−2x+1)/(5x²+4x−3)</summary><div class="ans">同除 x²：lim (3−2/x+1/x²)/(5+4/x−3/x²) = <b>3/5</b>。</div></details>
+<details class="exercise"><summary>4. 求 lim(x→1) (x²−1)/(x−1) · 并说明 x=1 是哪种间断点</summary><div class="ans">约分得 x+1 → <b>2</b>；原式在 x=1 无定义但极限存在，故 x=1 是<b>可去间断点</b>（第一类）。</div></details>
+<details class="exercise"><summary>5. 求 lim(x→0) sin(5x)/sin(3x)</summary><div class="ans">= lim [sin(5x)/(5x)] / [sin(3x)/(3x)] · 5/3 = <b>5/3</b>。</div></details>
+<details class="exercise"><summary>6. 求 lim(x→∞) (x/(x+2))<sup>x</sup></summary><div class="ans">x/(x+2) = 1 − 2/(x+2)，令 t = −2/(x+2)→0，指数 x = −2/t − 2，原式 → e<sup>−2</sup>。<b>答案 e⁻²</b>。</div></details>
+<details class="exercise"><summary>7. 求 lim(x→0) (1−cos 2x)/x²</summary><div class="ans">1−cos 2x ~ (2x)²/2 = 2x²，故原式 = <b>2</b>。</div></details>
+<details class="exercise"><summary>8. 证明方程 e<sup>x</sup> = x + 2 在 (0,1) 内有实根</summary><div class="ans">令 f(x)=e<sup>x</sup>−x−2，连续；f(0)=−1&lt;0，f(1)=e−3≈−0.28&lt;0 —— 端点同号，不能直接用在 (0,1)！应取区间 (1,2)：f(1)&lt;0，f(2)=e²−4≈3.39&gt;0，由零点定理在 <b>(1,2)</b> 内有根。<b>本题陷阱：必须先算端点符号再套定理。</b></div></details>
+
+<label class="chk"><input type="checkbox" data-ch="ch01"> 本章已学完（含习题动手做过）</label>
+
+<div class="pager">
+  <a href="index.html">← 返回总目录</a>
+  <a href="ch02_derivative.html">下一章：导数与微分 →</a>
+</div>
+<div class="footer">第 1 章 · 函数与极限 · 进度保存在本机浏览器</div>
+</main>
+</div>
+<script>
+var K='math-course-progress-v1', s={}; try{s=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+function upd(){
+  var n=0; document.querySelectorAll('.chk input').forEach(function(c){if(c.checked)n++;});
+  document.getElementById('cnt').textContent=n+' / 5';
+  document.getElementById('bar').style.width=(n/5*100)+'%';
+  var o={}; document.querySelectorAll('.chk input').forEach(function(c){o[c.dataset.ch]=c.checked;});
+  try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}
+}
+document.querySelectorAll('.chk input').forEach(function(c){c.checked=!!s[c.dataset.ch];c.onchange=upd;});
+upd();
+</script>
+</body>
+</html>
