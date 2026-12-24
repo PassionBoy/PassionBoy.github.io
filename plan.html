@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>28天 Python + 高数 学习计划</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="password.js"></script>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#ffffff; --text:#1f2328; --muted:#656d76;
+  --border:#d8dee4; --py:#0969da; --math:#bf8700; --ex:#1a7f37;
+  --success:#1a7f37; --success-bg:#dafbe1; --accent:#8250df;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#8b949e;
+    --border:#30363d; --py:#58a6ff; --math:#e3b341; --ex:#3fb950;
+    --success:#3fb950; --success-bg:#12261a; --accent:#bc8cff;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:840px;margin:0 auto;padding:36px 20px 80px}
+header{text-align:center;margin-bottom:26px}
+h1{font-size:27px;font-weight:600;margin:0 0 8px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.progress-card{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:18px 22px;margin-bottom:22px;
+}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.progress-top strong{font-size:15px;font-weight:600}
+.progress-top span{font-size:13px;color:var(--muted)}
+.bar-track{height:9px;background:var(--border);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;width:0;background:var(--success);border-radius:6px;transition:width .25s ease}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.week{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  margin-bottom:14px;overflow:hidden;
+}
+.week summary{
+  cursor:pointer;padding:14px 20px;font-weight:600;font-size:15px;
+  background:var(--card);list-style:none;display:flex;justify-content:space-between;align-items:center;
+}
+.week summary::-webkit-details-marker{display:none}
+.week summary::before{content:"▸";display:inline-block;margin-right:9px;color:var(--muted);transition:transform .2s}
+.week[open] summary::before{transform:rotate(90deg)}
+.week summary .cnt{font-size:12px;font-weight:400;color:var(--muted)}
+.week-body{padding:2px 20px 14px;border-top:1px solid var(--border)}
+.day{padding:13px 0;border-bottom:1px solid var(--border)}
+.day:last-child{border-bottom:none}
+.day-label{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px;letter-spacing:.4px}
+.task{display:flex;align-items:flex-start;gap:9px;padding:3px 0;font-size:13.5px;cursor:pointer}
+.task input{margin:4px 0 0;flex:none;accent-color:var(--success);width:15px;height:15px;cursor:pointer}
+.task .dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:8px}
+.task .tag{color:var(--muted);font-size:12px;margin-right:4px}
+.task.done .txt{text-decoration:line-through;color:var(--muted)}
+.t-py{background:var(--py)} .t-math{background:var(--math)} .t-ex{background:var(--ex)}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+button{
+  font:inherit;font-size:13px;padding:9px 15px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--border);background:var(--card);color:var(--text);
+}
+button:hover{border-color:var(--muted)}
+button.primary{background:var(--success);border-color:var(--success);color:#fff}
+.tip{margin-top:26px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px}
+.tip b{color:var(--text);font-weight:600}
+
+/* ---- 访问验证门 ---- */
+.gate-mask{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:34px 28px;width:100%;max-width:370px;text-align:center;box-shadow:0 14px 44px rgba(0,0,0,.18)}
+.gate-lock{font-size:38px;margin-bottom:10px}
+.gate-box h2{font-size:19px;margin:0 0 8px;font-weight:600}
+.gate-hint{color:var(--muted);font-size:13px;margin:0 0 22px;line-height:1.5}
+.gate-box input{width:100%;padding:11px 13px;margin-bottom:12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:14px}
+.gate-box input:focus{outline:none;border-color:var(--accent)}
+.gate-box button{width:100%;padding:11px;font-size:14px;margin-top:2px}
+.gate-msg{min-height:18px;color:#d1242f;font-size:12.5px;margin-top:10px}
+.gate-foot{margin-top:10px}
+.gate-foot span{color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline}
+@media print{.actions,.tip,.gate-mask{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate-mask">
+  <div class="gate-box">
+    <div class="gate-lock">🔒</div>
+    <h2>学习计划 · 访问验证</h2>
+    <p class="gate-hint">请输入访问口令</p>
+    <input type="password" id="gate-pw" placeholder="请输入口令" maxlength="32" autocomplete="off">
+    <button class="primary" id="gate-ok">解锁进入</button>
+    <div class="gate-msg" id="gate-msg"></div>
+  </div>
+</div>
+
+<div class="wrap" id="app" style="display:none">
+  <header>
+    <h1>28 天 Python + 高等数学</h1>
+    <p class="sub">每天三项：Python 任务 · 高数任务 · 动手练习。勾选即记录，进度自动保存在本机浏览器。</p>
+  </header>
+
+  <div class="progress-card">
+    <div class="progress-top"><strong>总进度</strong><span id="pnum">0 / 84</span></div>
+    <div class="bar-track"><div class="bar-fill" id="pbar"></div></div>
+    <div class="legend">
+      <span><i class="t-py"></i>Python</span>
+      <span><i class="t-math"></i>高数</span>
+      <span><i class="t-ex"></i>练习</span>
+    </div>
+  </div>
+
+  <div id="plan"></div>
+
+  <div class="actions">
+    <button class="primary" onclick="window.print()">打印 / 存为 PDF</button>
+    <button id="reset">重置全部进度</button>
+  </div>
+
+  <div class="tip">
+    <b>使用建议：</b>每天投入 1–2 小时，三项都勾上再进入下一天。第 7 / 14 / 21 / 28 天是复习日，别跳过。卡住就停下来把概念弄懂再往前走。进度保存在当前浏览器，换设备不会同步。
+  </div>
+</div>
+
+<script>
+/* ---- 访问验证门：口令哈希放在独立 password.js，换口令只改那个文件 ---- */
+(function(){
+  var PASSWORD_HASH = window.PASSWORD_HASH || '';
+  var UK = 'pm-gate-unlocked-v1';
+  var gate = document.getElementById('gate');
+  var app  = document.getElementById('app');
+  var pw   = document.getElementById('gate-pw');
+  var ok   = document.getElementById('gate-ok');
+  var msg  = document.getElementById('gate-msg');
+
+  try { if (sessionStorage.getItem(UK) === '1'){ gate.style.display='none'; app.style.display='block'; return; } } catch(e){}
+
+  function digest(s){
+    if (window.crypto && window.crypto.subtle && window.TextEncoder){
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function(b){
+        return 's256:' + Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    var h = 5381;
+    for (var i=0;i<s.length;i++){ h = (((h<<5)+h) ^ s.charCodeAt(i)) >>> 0; }
+    return Promise.resolve('h:' + h.toString(16));
+  }
+  function enter(){ try{ sessionStorage.setItem(UK,'1'); }catch(e){} gate.style.display='none'; app.style.display='block'; }
+  function submit(){
+    msg.textContent = '';
+    var v = pw.value.trim();
+    if (!v){ msg.textContent = '请输入口令'; return; }
+    digest(v).then(function(h){
+      if (h === PASSWORD_HASH){ enter(); }
+      else { msg.textContent = '口令不正确，请重试'; pw.value = ''; }
+    });
+  }
+  ok.onclick = submit;
+  pw.addEventListener('keydown', function(e){ if (e.key === 'Enter') submit(); });
+})();
+
+/* ---- 原有清单逻辑 ---- */
+var KEY = 'pymath-plan-2026';
+var plan = [
+  {week:'第 1 周 · 打地基', days:[
+    ["装好 Python 3 与 VS Code，跑通第一行代码","理解函数、定义域与值域","用 Python 画出 y=x² 的图像"],
+    ["变量、数据类型、四则运算","极限的直观：无限趋近","打印 1/n 前 10 项，观察趋近 0"],
+    ["字符串与 f-string 格式化","数列极限与 ε 的直观","用循环算 1/n 直到小于 0.001"],
+    ["条件判断 if / elif / else","极限四则运算法则","写一个判断数字正负的程序"],
+    ["for 与 while 循环","两个重要极限","用循环逼近 sin(x)/x 当 x 趋近 0"],
+    ["列表 list 与索引切片","连续与间断的概念","用列表存一组函数值并求平均"],
+    ["本周复习，整理笔记","复述极限的定义","自测：不看书默写前 6 天要点"]
+  ]},
+  {week:'第 2 周 · 导数入门', days:[
+    ["字典 dict 与键值对","导数就是瞬时变化率","用差商逼近函数在某点的导数"],
+    ["函数 def、参数与返回值","常见函数的导数公式","用 Python 计算 x³ 的差商导数"],
+    ["默认参数与 lambda 表达式","和差积商的求导法则","手算 10 道求导题"],
+    ["模块 import 与标准库","复合函数链式求导","求 (3x+2)⁵ 的导数"],
+    ["文件读写 open","高阶导数","求 x³ 的一阶与二阶导数"],
+    ["异常处理 try / except","隐函数与参数方程求导","写一个带容错的求导脚本"],
+    ["复习与查漏补缺","默写导数公式表","自测：求 5 道复合函数导数"]
+  ]},
+  {week:'第 3 周 · 可视化与积分', days:[
+    ["NumPy 数组的创建","不定积分与原函数","用 NumPy 生成 x 与 x² 数组"],
+    ["NumPy 数组运算与广播","基本积分公式表","用数组批量计算函数值"],
+    ["Matplotlib 画折线图","换元积分法","把 sin x 和 cos x 画在同一张图"],
+    ["Matplotlib 子图与标注","分部积分法","画 4 个子图对比不同函数"],
+    ["SymPy 符号变量与求导","定积分的几何意义","用 SymPy 求 x² 的导数"],
+    ["SymPy 求积分与解方程","牛顿-莱布尼茨公式","用 SymPy 计算 ∫x² dx"],
+    ["复习与知识整合","默写积分公式表","自测：手算 3 道定积分"]
+  ]},
+  {week:'第 4 周 · 项目实战', days:[
+    ["类 class 与对象","定积分应用：面积与体积","算抛物线与 x 轴围成的面积"],
+    ["综合语法练习","微分方程初步","用 Python 数值求解 y'=y"],
+    ["项目 1：函数绘图器","多元函数与偏导概念","做一个输入函数就画图的小工具"],
+    ["项目 2：数值积分器","偏导数的计算","用梯形法计算 ∫sin x dx"],
+    ["项目 3：数据拟合","二重积分的概念","用 NumPy 做一次线性拟合"],
+    ["项目打磨与美化","级数初步：等比级数","给绘图器加上交互输入"],
+    ["总复习，整理成果","回顾极限-导数-积分主线","整理代码并写一份学习总结"]
+  ]}
+];
+var done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+function refresh(){
+  var d = 0, t = 0;
+  plan.forEach(function(wk, wi){
+    var a = 0, b = 0;
+    wk.days.forEach(function(day, di){
+      for (var k = 0; k < 3; k++){ b++; t++; if (done[wi+'-'+di+'-'+k]) { a++; d++; } }
+    });
+    var s = document.querySelector('[data-w="'+wi+'"]');
+    if (s) s.textContent = a + ' / ' + b;
+  });
+  document.getElementById('pnum').textContent = d + ' / ' + t;
+  document.getElementById('pbar').style.width = (t ? (d/t*100) : 0) + '%';
+}
+var host = document.getElementById('plan');
+plan.forEach(function(wk, wi){
+  var det = document.createElement('details');
+  if (wi === 0) det.open = true;
+  var sum = document.createElement('summary');
+  sum.innerHTML = '<span>' + wk.week + '</span><span class="cnt" data-w="' + wi + '"></span>';
+  det.appendChild(sum);
+  var body = document.createElement('div');
+  body.className = 'week-body';
+  wk.days.forEach(function(day, di){
+    var row = document.createElement('div');
+    row.className = 'day';
+    var lab = document.createElement('div');
+    lab.className = 'day-label';
+    lab.textContent = 'DAY ' + (di + 1);
+    row.appendChild(lab);
+    var items = [['Python', day[0], 't-py'], ['高数', day[1], 't-math'], ['练习', day[2], 't-ex']];
+    items.forEach(function(it, k){
+      var id = wi + '-' + di + '-' + k;
+      var line = document.createElement('label');
+      line.className = 'task' + (done[id] ? ' done' : '');
+      line.setAttribute('for', 'c-' + id);
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.id = 'c-' + id; cb.checked = !!done[id];
+      cb.onchange = function(){
+        done[id] = cb.checked;
+        line.className = 'task' + (cb.checked ? ' done' : '');
+        save(); refresh();
+      };
+      var dot = document.createElement('span'); dot.className = 'dot ' + it[2];
+      var txt = document.createElement('span'); txt.className = 'txt';
+      txt.innerHTML = '<span class="tag">' + it[0] + '</span>' + it[1];
+      line.appendChild(cb); line.appendChild(dot); line.appendChild(txt);
+      row.appendChild(line);
+    });
+    body.appendChild(row);
+  });
+  det.appendChild(body);
+  host.appendChild(det);
+});
+document.getElementById('reset').onclick = function(){
+  if (!window.confirm('确定清空全部勾选记录吗？')) return;
+  done = {}; save();
+  document.querySelectorAll('.task input').forEach(function(c){ c.checked = false; });
+  document.querySelectorAll('.task').forEach(function(l){ l.className = 'task'; });
+  refresh();
+};
+refresh();
+</script>
+</body>
+</html>
