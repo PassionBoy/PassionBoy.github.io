@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高等数学详细教程 · 为程序员定制</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --text:#1f2328; --muted:#656d76;
+  --border:#d8dee4; --code-bg:#f0f2f5; --accent:#0969da; --accent-soft:#ddf4ff;
+  --green:#1a7f37; --green-soft:#dafbe1; --amber:#9a6700; --amber-soft:#fff8c5;
+  --s1:#0969da; --s2:#bf8700; --s3:#1a7f37; --s4:#8250df;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1117; --card:#161b22; --text:#e6edf3; --muted:#8b949e;
+    --border:#30363d; --code-bg:#0d1117; --accent:#58a6ff; --accent-soft:#12263a;
+    --green:#3fb950; --green-soft:#12261a; --amber:#e3b341; --amber-soft:#2b2412;
+    --s1:#58a6ff; --s2:#e3b341; --s3:#3fb950; --s4:#bc8cff;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;-webkit-font-smoothing:antialiased}
+.layout{display:flex;max-width:1280px;margin:0 auto}
+nav{width:250px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 16px 60px;border-right:1px solid var(--border)}
+nav .brand{font-size:16px;font-weight:600;margin-bottom:4px}
+nav .brand-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+nav a{display:block;color:var(--muted);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:6px;margin:2px 0}
+nav a:hover{background:var(--code-bg);color:var(--text)}
+nav a.sub{padding-left:22px;font-size:12.5px}
+nav a.chap{font-weight:600;color:var(--text);margin-top:12px}
+.nav-prog{margin:18px 10px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted)}
+.nav-prog b{color:var(--text);font-size:14px}
+.bar{height:6px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
+main{flex:1;min-width:0;padding:36px 44px 100px;max-width:900px}
+header.hero{margin-bottom:34px;padding-bottom:24px;border-bottom:1px solid var(--border)}
+header.hero h1{font-size:30px;margin:0 0 10px;letter-spacing:-.4px}
+header.hero p{color:var(--muted);font-size:14px;margin:0}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--accent-soft);color:var(--accent)}
+section{margin-bottom:46px;scroll-margin-top:20px}
+h2{font-size:22px;margin:0 0 6px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+h2 .no{font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:6px;font-weight:600}
+h3{font-size:16px;margin:26px 0 8px;color:var(--text)}
+h4{font-size:14px;margin:18px 0 6px;color:var(--muted)}
+p{margin:8px 0}
+.lead{color:var(--muted);font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:14px 0}
+.intuition{border-left:3px solid var(--s1)}
+.intuition .k{font-size:12px;font-weight:600;color:var(--s1);letter-spacing:.4px;margin-bottom:4px}
+.warn{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.warn .k{font-size:12px;font-weight:600;color:var(--amber);margin-bottom:4px}
+.formula{background:var(--code-bg);border-radius:8px;padding:14px 18px;margin:12px 0;font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:16px;overflow-x:auto;text-align:center}
+.formula .note{display:block;font-family:inherit;font-size:12.5px;color:var(--muted);margin-top:6px;text-align:left}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.6;margin:10px 0}
+pre code{font-family:"Cascadia Code",Consolas,"Courier New",monospace}
+p code,li code,td code{background:var(--code-bg);padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:12.5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+th{background:var(--code-bg);font-weight:600}
+tr:nth-child(even) td{background:var(--card)}
+.ex{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0}
+.ex .q{font-weight:600;margin-bottom:8px}
+.ex .ans{color:var(--muted);font-size:13.5px;border-top:1px dashed var(--border);margin-top:10px;padding-top:10px}
+.ex .ans b{color:var(--green)}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.mini{font-size:12.5px;color:var(--muted)}
+.interactive{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin:16px 0}
+.interactive .ititle{font-size:13px;font-weight:600;margin-bottom:4px}
+.interactive .ihint{font-size:12px;color:var(--muted);margin-bottom:12px}
+.ctrl{display:flex;align-items:center;gap:12px;font-size:13px;margin-bottom:12px}
+.ctrl input[type=range]{flex:1}
+.ctrl b{font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+canvas{width:100%;height:auto;display:block;border-radius:8px;background:var(--bg);border:1px solid var(--border)}
+.readout{margin-top:10px;font-size:12.5px;color:var(--muted);background:var(--code-bg);padding:8px 12px;border-radius:6px;font-variant-numeric:tabular-nums}
+.readout b{color:var(--text)}
+.done-row{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none}
+.done-row input{accent-color:var(--green);width:16px;height:16px;cursor:pointer}
+.footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+.topbtn{position:fixed;right:22px;bottom:22px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 13px;font-size:12px;cursor:pointer;text-decoration:none}
+@media(max-width:900px){
+  nav{position:static;height:auto;width:100%;border-right:none;border-bottom:1px solid var(--border);padding:16px}
+  .layout{display:block}
+  main{padding:24px 18px 80px}
+}
+@media print{
+  nav,.topbtn,.interactive input,.done-row{display:none}
+  body{background:#fff;color:#000}
+  .layout{display:block}
+  main{max-width:100%;padding:0}
+  .card,.formula,pre{border-color:#ccc}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">高等数学详细教程</div>
+  <div class="brand-sub">为有编程基础的你定制</div>
+  <div class="nav-prog">
+    已掌握 <b id="cnt">0 / 7</b> 章
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+  <a href="#intro" class="chap">导读 · 高数只讲三件事</a>
+  <a href="#c1" class="chap">第 1 章 · 函数</a>
+  <a href="#c1-1" class="sub">1.1 函数 = Java 方法</a>
+  <a href="#c1-2" class="sub">1.2 定义域与值域</a>
+  <a href="#c1-3" class="sub">1.3 性质与复合</a>
+  <a href="#c2" class="chap">第 2 章 · 极限</a>
+  <a href="#c2-1" class="sub">2.1 无限靠近</a>
+  <a href="#c2-2" class="sub">2.2 ε 定义说人话</a>
+  <a href="#c2-3" class="sub">2.3 运算法则与重要极限</a>
+  <a href="#c2-4" class="sub">2.4 连续与间断</a>
+  <a href="#c3" class="chap">第 3 章 · 导数</a>
+  <a href="#c3-1" class="sub">3.1 变化率与切线</a>
+  <a href="#c3-2" class="sub">3.2 求导公式与链式法则</a>
+  <a href="#c3-3" class="sub">3.3 中值定理与洛必达</a>
+  <a href="#c3-4" class="sub">3.4 用导数看函数形状</a>
+  <a href="#c4" class="chap">第 4 章 · 积分</a>
+  <a href="#c4-1" class="sub">4.1 原函数与不定积分</a>
+  <a href="#c4-2" class="sub">4.2 换元与分部积分</a>
+  <a href="#c4-3" class="sub">4.3 定积分与黎曼和</a>
+  <a href="#c4-4" class="sub">4.4 牛顿-莱布尼茨</a>
+  <a href="#c5" class="chap">第 5 章 · 多元函数</a>
+  <a href="#c6" class="chap">第 6 章 · 级数</a>
+  <a href="#appendix" class="chap">附录 · 速查与资源</a>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>高等数学详细教程</h1>
+  <p>不用背公式，用直觉 + 代码把每个概念"看见"。配合 28 天学习计划食用。</p>
+  <div class="tags"><span class="tag">Java 对照</span><span class="tag">Python 可视化</span><span class="tag">交互演示</span><span class="tag">每章例题</span></div>
+</header>
+
+<section id="intro">
+  <h2><span class="no">导读</span>高数其实只讲三件事</h2>
+  <p class="lead">别被厚厚的教材吓到。整本高等数学，剥掉符号外壳，就是三个动作：</p>
+  <div class="card intuition">
+    <div class="k">核心主线</div>
+    <p><b>极限</b>（无限靠近）→ <b>微分</b>（切得无限细，看瞬时变化率）→ <b>积分</b>（把无限多个无限小的碎片加回来）。</p>
+    <p>后面的多元函数、偏导数、二重积分、级数，全是把这三件事从"一条直线"扩展到"一张曲面"或"无穷多项"而已。</p>
+  </div>
+  <h3>怎么用这份教程</h3>
+  <ol>
+    <li>先读「直觉」框，<b>不要急着看公式</b>——先弄懂它在说哪件事。</li>
+    <li>拖动交互演示，亲手改变参数，看数字和图形怎么变。</li>
+    <li>把「代码验证」里的 Python 跑一遍（用 <code>py -3.12 文件名.py</code>），公式立刻变具体。</li>
+    <li>做例题，卡住就回来看直觉框，别硬扛证明。</li>
+  </ol>
+  <div class="card warn">
+    <div class="k">给你的两条建议</div>
+    <p>① 你有 Java 基础：<b>函数、变量、循环、递归这些编程概念可以直接映射到数学</b>，不用从头学。<br>
+    ② 数学久未接触：<b>先会用、再懂为什么</b>。ε-δ 语言、严格证明可以留到第二遍，第一遍只抓画面和计算。</p>
+  </div>
+</section>
+
+<!-- ==================== 第 1 章 ==================== -->
+<section id="c1">
+  <h2><span class="no">Ch.1</span>函数：你其实早就懂了</h2>
+  <p class="lead">这一章对你几乎零成本，因为 Java 方法就是函数。</p>
+
+  <h3 id="c1-1">1.1 函数 = Java 方法</h3>
+  <p>数学里的函数 <code>f(x) = x²</code>，和 Java 里的方法是一回事：<b>给它一个输入，它返回一个确定的输出</b>。</p>
+  <table>
+    <tr><th>概念</th><th>Java 里</th><th>数学里</th></tr>
+    <tr><td>函数</td><td><code>double f(double x)</code></td><td><code>f(x) = x²</code></td></tr>
+    <tr><td>输入 / 参数</td><td>形参 <code>x</code></td><td>自变量 <code>x</code></td></tr>
+    <tr><td>输入范围</td><td>参数类型 <code>double</code></td><td>定义域 <code>D</code></td></tr>
+    <tr><td>输出范围</td><td>返回类型 <code>double</code></td><td>值域</td></tr>
+    <tr><td>调用</td><td><code>f(3)</code> → 9.0</td><td><code>f(3) = 9</code></td></tr>
+  </table>
+  <div class="card intuition">
+    <div class="k">一句话直觉</div>
+    <p>函数是一台<b>确定性的机器</b>：同样的输入永远给出同样的输出。不存在"f(3) 有时等于 9、有时等于 10"这种事。</p>
+  </div>
+
+  <h3 id="c1-2">1.2 定义域与值域</h3>
+  <p><b>定义域</b> = 允许喂给函数的输入集合（相当于"合法参数"）；<b>值域</b> = 所有可能输出组成的集合。</p>
+  <div class="formula">
+    常见限制：分母 ≠ 0；偶次根号下 ≥ 0；对数真数 &gt; 0
+    <span class="note">例如 f(x) = 1/(x-2)，定义域是 x ≠ 2 —— 就像 Java 里除数为 0 会崩，这里要主动排除。</span>
+  </div>
+  <pre><code># 用 Python 检查定义域，思路和 Java 写 if 判断完全一样
+def f(x):
+    if x == 2:
+        raise ValueError("x 不能等于 2")   # Java: throw new IllegalArgumentException()
+    return 1 / (x - 2)
+
+for x in [0, 1, 1.9, 1.99, 1.999]:
+    print(x, f(x))   # x 越靠近 2，结果越炸 —— 这就是下一章的"无穷大"</code></pre>
+
+  <h3 id="c1-3">1.3 性质与复合</h3>
+  <table>
+    <tr><th>性质</th><th>人话</th><th>例子</th></tr>
+    <tr><td>单调增</td><td>x 变大，f(x) 也变大</td><td>f(x)=x² 在 x&gt;0 时递增</td></tr>
+    <tr><td>奇偶</td><td>f(-x)=f(x) 偶（左右对称）；f(-x)=-f(x) 奇（原点对称）</td><td>x² 偶，x³ 奇</td></tr>
+    <tr><td>周期</td><td>图像每隔一段重复</td><td>sin x 周期 2π</td></tr>
+    <tr><td>有界</td><td>输出不会无限大</td><td>sin x 始终在 [-1,1]</td></tr>
+  </table>
+  <p><b>复合函数</b> <code>f(g(x))</code> 就是方法套方法：先算 <code>g(x)</code>，把结果喂给 <code>f</code>。例如 <code>sin(x²)</code> = 先平方、再取正弦。这个简单的概念，是第 3 章「链式法则」的全部基础。</p>
+  <p><b>反函数</b> <code>f⁻¹</code> 是逆操作：<code>f(x)=2x+1</code> 把 x 变成 2x+1，反函数 <code>f⁻¹(y)=(y-1)/2</code> 把它变回来。就像加密和解密。</p>
+
+  <div class="ex">
+    <div class="q">自测 1：求 f(x) = √(x-1) / (x-3) 的定义域</div>
+    <div class="ans">根号要求 <b>x-1 ≥ 0 → x ≥ 1</b>；分母要求 <b>x ≠ 3</b>。合起来：<b>[1, 3) ∪ (3, +∞)</b>。</div>
+  </div>
+  <label class="done-row"><input type="checkbox" data-ch="c1"> 第 1 章已掌握</label>
+</section>
+
+<!-- ==================== 第 2 章 ==================== -->
+<section id="c2">
+  <h2><span class="no">Ch.2</span>极限：无限靠近的精确说法</h2>
+  <p class="lead">这是高数的第一块真正的地基，也是你之前那一课的内容。我们把它讲透。</p>
+
+  <h3 id="c2-1">2.1 无限靠近，但到不了</h3>
+  <div class="card intuition">
+    <div class="k">一句话直觉</div>
+    <p>当 <code>x</code> 越来越靠近某个目标 <code>a</code>（但<b>不等于</b> a），如果 <code>f(x)</code> 越来越靠近某个确定的值 <code>L</code>，就说「当 x→a 时 f(x) 的极限是 L」。</p>
+    <p>关键词是<b>靠近，不是到达</b>。极限根本不关心 f(a) 是多少，甚至不关心 f(a) 有没有定义。</p>
+  </div>
+  <div class="formula">
+    lim<sub>x→a</sub> f(x) = L
+    <span class="note">读作："当 x 趋近于 a 时，f(x) 的极限等于 L"。</span>
+  </div>
+
+  <div class="interactive">
+    <div class="ititle">交互 1 · 数列极限 lim(n→∞) 1/n = 0</div>
+    <div class="ihint">拖动 n，观察 1/n 怎样无限贴近 0 却永远不等于 0</div>
+    <div class="ctrl"><span>n =</span><input id="s1" type="range" min="1" max="200" value="1"><b id="v1">1</b></div>
+    <canvas id="cv1" width="760" height="150"></canvas>
+    <div class="readout" id="ro1"></div>
+  </div>
+
+  <h3 id="c2-2">2.2 ε-N 定义：翻译成人话</h3>
+  <p>教材上那个吓人的定义其实只用一句话：<b>不管你要求的误差 ε 有多小，我总能找到一个足够大的 N，让 n &gt; N 之后所有 1/n 与 0 的距离都小于 ε</b>。</p>
+  <div class="formula">
+    ∀ε &gt; 0，∃N，使得当 n &gt; N 时，恒有 |1/n − 0| &lt; ε
+    <span class="note">∀ = 任意，∃ = 存在，|·| = 距离。翻译：随便给个误差线 ε，我都能逼近到线内。</span>
+  </div>
+  <p>用代码写出来反而最清楚——这就是你之前跑过的那个 while 循环：</p>
+  <pre><code>eps = 0.001          # 你要求的误差 ε
+n = 1
+while 1/n >= eps:    # 还没进误差范围内，继续增大 n
+    n += 1
+print(n)             # 1001：从这一项起，之后所有项都 &lt; 0.001
+# 这就是"存在 N = 1000，n &gt; N 时全部满足"的程序版</code></pre>
+  <div class="card warn">
+    <div class="k">别在第一次学习时纠结 ε-δ</div>
+    <p>它是给数学家用来严格证明的。你的第一遍目标是：<b>看到 1/n 的图像、能算出极限值、知道"靠近不等于到达"</b>。这就够用后面所有章节了。</p>
+  </div>
+
+  <h3 id="c2-3">2.3 运算法则与两个重要极限</h3>
+  <p>极限的加减乘除和普通运算几乎一样，只要各部分极限都存在（除法要求分母极限 ≠ 0）：</p>
+  <div class="formula">
+    lim(f ± g) = lim f ± lim g &nbsp;·&nbsp; lim(f·g) = lim f · lim g &nbsp;·&nbsp; lim(f/g) = lim f / lim g
+  </div>
+  <p><b>两个必须记住的重要极限：</b></p>
+  <div class="formula">
+    lim<sub>x→0</sub> sin(x) / x = 1 &nbsp;&nbsp;&nbsp;&nbsp; lim<sub>n→∞</sub> (1 + 1/n)<sup>n</sup> = e ≈ 2.71828
+    <span class="note">第一个是导数的基础；第二个定义了自然常数 e，也是 eˣ 的来历。</span>
+  </div>
+  <pre><code>import math
+for x in [0.1, 0.01, 0.001, 0.0001]:
+    print(f"x={x:<8} sin(x)/x = {math.sin(x)/x:.8f}")   # 越来越接近 1
+
+for n in [10, 100, 1000, 100000]:
+    print(f"n={n:<8} (1+1/n)^n = {(1+1/n)**n:.8f}")    # 越来越接近 e</code></pre>
+
+  <h3 id="c2-4">2.4 连续与间断</h3>
+  <div class="card intuition">
+    <div class="k">一句话直觉</div>
+    <p><b>连续 = 一笔画过去不断开</b>。精确说：lim<sub>x→a</sub> f(x) = f(a) —— 极限值正好等于函数值（而且要有定义）。</p>
+    <p>对应关系：<code>lim</code> 是"从旁边靠近的目标"，<code>f(a)</code> 是"在 a 点实际的值"。两者相等才平滑。</p>
+  </div>
+  <p><b>间断</b>常见两类：① <b>可去间断</b>：旁边有极限，但该点没定义或值不对（补一个点就连续了，像挖掉一个点的直线）；② <b>跳跃间断</b>：左右极限不相等，像台阶（Java 里的 <code>if (x&gt;0) 1 else 0</code> 在 x=0 就是跳跃）。</p>
+
+  <div class="ex">
+    <div class="q">自测 2：f(x) = (x²−1)/(x−1)，x=1 处有定义吗？极限是多少？</div>
+    <div class="ans">x=1 时分母为 0，<b>无定义</b>。但 x≠1 时可约分：f(x) = (x−1)(x+1)/(x−1) = x+1，所以 <b>lim<sub>x→1</sub> f(x) = 2</b>。这是典型的<b>可去间断</b>：只要补定义 f(1)=2 就连续了。<br><b>关键体会：极限存在，不要求该点有定义。</b></div>
+  </div>
+  <label class="done-row"><input type="checkbox" data-ch="c2"> 第 2 章已掌握</label>
+</section>
+
+<!-- ==================== 第 3 章 ==================== -->
+<section id="c3">
+  <h2><span class="no">Ch.3</span>导数：瞬时变化率</h2>
+  <p class="lead">导数是高数里最实用、也最好理解的概念。它只干一件事：回答"此刻变化得有多快"。</p>
+
+  <h3 id="c3-1">3.1 从平均速度到瞬时速度</h3>
+  <div class="card intuition">
+    <div class="k">一句话直觉</div>
+    <p>开车 1 小时走 60 公里，<b>平均速度</b>是 60 km/h；但仪表盘某一瞬间显示的 73 km/h 是<b>瞬时速度</b>。导数就是那个"仪表盘读数"。</p>
+    <p>怎么算瞬时？取一段极短的时间 Δt，算这段的平均速度，再让 Δt → 0。这个<b>差商的极限</b>就是导数。</p>
+  </div>
+  <div class="formula">
+    f′(x) = lim<sub>Δx→0</sub> [ f(x+Δx) − f(x) ] / Δx
+    <span class="note">几何意义：曲线在该点<b>切线的斜率</b>。物理意义：瞬时变化率。</span>
+  </div>
+
+  <div class="interactive">
+    <div class="ititle">交互 2 · 割线逼近切线（y = x²，在 x=1 处）</div>
+    <div class="ihint">拖动 Δx 变小：割线（虚线）越来越贴近切线（实线），斜率逼近 2</div>
+    <div class="ctrl"><span>Δx =</span><input id="s2" type="range" min="-95" max="95" value="80"><b id="v2"></b></div>
+    <canvas id="cv2" width="760" height="260"></canvas>
+    <div class="readout" id="ro2"></div>
+  </div>
+
+  <h3 id="c3-2">3.2 求导公式与链式法则</h3>
+  <p><b>不用死记全表</b>，高频的就这么几个（建议抄在纸上贴墙）：</p>
+  <table>
+    <tr><th>f(x)</th><th>f′(x)</th><th>f(x)</th><th>f′(x)</th></tr>
+    <tr><td>c（常数）</td><td>0</td><td>eˣ</td><td>eˣ</td></tr>
+    <tr><td>xⁿ</td><td>n·xⁿ⁻¹</td><td>ln x</td><td>1/x</td></tr>
+    <tr><td>sin x</td><td>cos x</td><td>arcsin x</td><td>1/√(1−x²)</td></tr>
+    <tr><td>cos x</td><td>−sin x</td><td>tan x</td><td>sec²x</td></tr>
+  </table>
+  <p><b>四则运算</b>：(f±g)′ = f′±g′；(fg)′ = f′g+fg′；(f/g)′ = (f′g−fg′)/g²。</p>
+  <div class="card intuition">
+    <div class="k">链式法则 —— 最重要的一条</div>
+    <p>复合函数 <code>y = f(g(x))</code> 求导：<b>外层导数 × 内层导数</b>。</p>
+    <div class="formula" style="margin:8px 0 0">dy/dx = f′(g(x)) · g′(x)</div>
+    <p style="margin-top:8px">直觉：就像齿轮传动，两层变化率相乘。求 <code>(3x+2)⁵</code>：外层 <code>u⁵→5u⁴</code>，内层 <code>3x+2→3</code>，结果 <code>5(3x+2)⁴ · 3 = 15(3x+2)⁴</code>。</p>
+  </div>
+  <pre><code># Python 用 SymPy 符号求导，用来核对你的手算结果
+import sympy as sp
+x = sp.Symbol('x')
+print(sp.diff(x**3, x))          # 3*x**2
+print(sp.diff((3*x+2)**5, x))    # 15*(3*x + 2)**4  ← 链式法则
+print(sp.diff(sp.sin(x**2), x))  # 2*x*cos(x**2)    ← 外层 sin、内层 x²</code></pre>
+
+  <h3 id="c3-3">3.3 中值定理与洛必达法则</h3>
+  <p><b>拉格朗日中值定理</b>：曲线上任意两点之间，<b>至少有一点的切线平行于这两点的连线</b>。直觉：你平均速度 60 km/h，途中某一瞬间仪表盘一定正好显示 60。公式：<code>f(b)−f(a) = f′(ξ)(b−a)</code>。</p>
+  <p><b>洛必达法则</b>：遇到 0/0 或 ∞/∞ 型极限，<b>分子分母分别求导再取极限</b>。</p>
+  <div class="formula">
+    lim<sub>x→a</sub> f(x)/g(x) = lim<sub>x→a</sub> f′(x)/g′(x) &nbsp;（仅限 0/0 或 ∞/∞ 型）
+  </div>
+  <div class="ex">
+    <div class="q">自测 3：求 lim<sub>x→0</sub> sin(x)/x（用洛必达）</div>
+    <div class="ans">代入得 0/0 型 → 分子求导 cos x，分母求导 1 → lim<sub>x→0</sub> cos(x)/1 = <b>1</b>。和第 2 章的重要极限一致。</div>
+  </div>
+
+  <h3 id="c3-4">3.4 用导数看函数形状</h3>
+  <ul>
+    <li><code>f′(x) &gt; 0</code> → 函数<b>递增</b>；<code>f′(x) &lt; 0</code> → <b>递减</b>；<code>f′(x) = 0</code> 的点叫<b>驻点</b>（可能是极值）。</li>
+    <li><code>f″(x) &gt; 0</code> → <b>凹向上</b>（像碗，有极小值）；<code>f″(x) &lt; 0</code> → <b>凹向下</b>（像拱，有极大值）。</li>
+    <li><b>求最值流程</b>：求导找驻点 → 算出候选点的函数值 → 和端点值比大小。本质就是 Java 里遍历候选值取 max/min。</li>
+  </ul>
+  <pre><code># 求 f(x) = x³ - 3x 的极值
+import sympy as sp
+x = sp.Symbol('x')
+f = x**3 - 3*x
+d1 = sp.diff(f, x)     # 3*x**2 - 3
+print("驻点:", sp.solve(d1, x))          # [-1, 1]
+print("f(-1)=", f.subs(x,-1), " f(1)=", f.subs(x,1))   # 2 和 -2
+print("二阶导:", sp.diff(f, x, 2))       # 6*x → x=1 为极小，x=-1 为极大</code></pre>
+  <label class="done-row"><input type="checkbox" data-ch="c3"> 第 3 章已掌握</label>
+</section>
+
+<!-- ==================== 第 4 章 ==================== -->
+<section id="c4">
+  <h2><span class="no">Ch.4</span>积分：把无限多小块加回来</h2>
+  <p class="lead">如果导数是"把整体切碎看变化"，积分就是反过来的动作："把碎片拼回整体"。</p>
+
+  <h3 id="c4-1">4.1 原函数与不定积分</h3>
+  <div class="card intuition">
+    <div class="k">一句话直觉</div>
+    <p>已知变化率 <code>f′(x)</code>，反推原来的函数 <code>f(x)</code>，就叫<b>求原函数 / 不定积分</b>。它是求导的逆运算，就像减法之于加法、解密之于加密。</p>
+  </div>
+  <div class="formula">
+    ∫ f(x) dx = F(x) + C &nbsp;&nbsp;其中 F′(x) = f(x)
+    <span class="note">C 是任意常数：因为常数的导数是 0，反推时丢掉了一个常数，必须补回来。</span>
+  </div>
+  <p>基本积分表就是求导表倒过来读：<code>∫xⁿ dx = xⁿ⁺¹/(n+1) + C</code>（n≠−1）、<code>∫sin x dx = −cos x + C</code>、<code>∫eˣ dx = eˣ + C</code>、<code>∫1/x dx = ln|x| + C</code>。</p>
+
+  <h3 id="c4-2">4.2 两种核心技巧</h3>
+  <ul>
+    <li><b>换元积分法</b> = 链式法则倒过来。看到复合函数，令内层为 <code>u</code> 把式子化简。例：<code>∫2x·cos(x²)dx</code>，令 <code>u=x², du=2x dx</code> → <code>∫cos u du = sin u + C = sin(x²) + C</code>。</li>
+    <li><b>分部积分法</b> = 乘积求导 <code>(fg)′=f′g+fg′</code> 倒过来：<code>∫u dv = uv − ∫v du</code>。适合"多项式 × 三角/指数/对数"，按「反对幂指三」优先级选 u。</li>
+  </ul>
+
+  <h3 id="c4-3">4.3 定积分与黎曼和</h3>
+  <div class="card intuition">
+    <div class="k">一句话直觉</div>
+    <p>求曲线下方的面积：把它切成 <code>n</code> 个窄矩形，面积加起来；<b>n 越大越准，n→∞ 时就是精确面积</b>。这就是定积分。</p>
+  </div>
+  <div class="interactive">
+    <div class="ititle">交互 3 · 黎曼和逼近 y = x² 在 [0,1] 下的面积</div>
+    <div class="ihint">拖动切片数 n，矩形越来越细，总面积逼近精确值 1/3 ≈ 0.3333</div>
+    <div class="ctrl"><span>切片数 n =</span><input id="s3" type="range" min="2" max="60" value="4"><b id="v3">4</b></div>
+    <canvas id="cv3" width="760" height="260"></canvas>
+    <div class="readout" id="ro3"></div>
+  </div>
+  <div class="formula">
+    ∫<sub>a</sub><sup>b</sup> f(x) dx = lim<sub>n→∞</sub> Σ<sub>i=1</sub><sup>n</sup> f(x<sub>i</sub>) · Δx
+    <span class="note">Σ 是求和符号，Δx = (b−a)/n 是每个小矩形的宽。</span>
+  </div>
+  <p>注意定积分结果<b>可正可负</b>：曲线在 x 轴下方算负面积。所以严格说是「带符号面积」。</p>
+
+  <h3 id="c4-4">4.4 牛顿-莱布尼茨公式</h3>
+  <p>这是整个微积分最漂亮的结论：<b>求面积（积分）不用真的去切无限多块，只要找到原函数，代两个端点相减就行</b>。</p>
+  <div class="formula">
+    ∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a) &nbsp;&nbsp;其中 F′(x) = f(x)
+  </div>
+  <div class="ex">
+    <div class="q">自测 4：计算 ∫<sub>0</sub><sup>1</sub> x² dx</div>
+    <div class="ans">原函数 F(x) = x³/3 → F(1)−F(0) = 1/3 − 0 = <b>1/3</b>。正好是上面交互演示里面积逼近的那个数。</div>
+  </div>
+  <pre><code># 数值积分（梯形法）与符号积分对照
+import numpy as np, sympy as sp
+def trapezoid(f, a, b, n=1000):
+    xs = np.linspace(a, b, n+1)
+    return np.trapz([f(x) for x in xs], xs)
+print("数值积分:", trapezoid(lambda x: x**2, 0, 1))       # ≈ 0.333333
+x = sp.Symbol('x')
+print("符号积分:", sp.integrate(x**2, (x, 0, 1)))         # 1/3</code></pre>
+  <label class="done-row"><input type="checkbox" data-ch="c4"> 第 4 章已掌握</label>
+</section>
+
+<!-- ==================== 第 5 章 ==================== -->
+<section id="c5">
+  <h2><span class="no">Ch.5</span>多元函数：从一条线到一张面</h2>
+  <p class="lead">前面都是 y = f(x)（一个输入）。现实世界往往有多个输入，比如温度取决于经纬度和时间。</p>
+  <ul>
+    <li><b>二元函数</b> <code>z = f(x, y)</code>：输入是两个数，输出是一个数，图像是一张<b>曲面</b>。Java 里就是 <code>double f(double x, double y)</code>。</li>
+    <li><b>偏导数</b> <code>∂f/∂x</code>：<b>固定 y 不动，只对 x 求导</b>（沿 x 方向切一刀看斜率）。求法：把 y 当常数，用第 3 章的方法。例：<code>f=x²y</code> → <code>∂f/∂x=2xy</code>，<code>∂f/∂y=x²</code>。</li>
+    <li><b>梯度</b> <code>∇f = (∂f/∂x, ∂f/∂y)</code>：指向<b>函数增长最快的方向</b>，长度是那个最大变化率。机器学习里的"梯度下降"就是沿反方向一步步找最小值。</li>
+    <li><b>二重积分</b> <code>∬f(x,y) dxdy</code>：把第 4 章的"切窄条"升级为"切小方格"，求曲面下的体积。</li>
+  </ul>
+  <pre><code>import sympy as sp
+x, y = sp.symbols('x y')
+f = x**2 * y
+print("∂f/∂x =", sp.diff(f, x))   # 2*x*y
+print("∂f/∂y =", sp.diff(f, y))   # x**2</code></pre>
+  <label class="done-row"><input type="checkbox" data-ch="c5"> 第 5 章已掌握</label>
+</section>
+
+<!-- ==================== 第 6 章 ==================== -->
+<section id="c6">
+  <h2><span class="no">Ch.6</span>级数：无穷多项相加</h2>
+  <p class="lead">把无穷多个数加起来，结果可能是有限的——这件事本身就挺反直觉，但它是泰勒展开和数值计算的基础。</p>
+  <ul>
+    <li><b>级数</b> <code>Σaₙ = a₁ + a₂ + a₃ + ...</code>。看前 n 项的和 <code>Sₙ</code> 有没有极限：有就是<b>收敛</b>，没有就是<b>发散</b>。</li>
+    <li><b>等比级数</b> <code>1 + r + r² + ... = 1/(1−r)</code>（当 |r|&lt;1）。例：<code>0.9 + 0.09 + 0.009 + ... = 1</code>。</li>
+    <li><b>泰勒展开</b>（最实用）：任何光滑函数都能在某点附近用<b>多项式</b>逼近：
+      <div class="formula" style="margin:8px 0">sin x = x − x³/3! + x⁵/5! − x⁷/7! + ...</div>
+      取前几项就已经很准。计算器、游戏引擎、AI 底层都在用它把复杂函数变成多项式来算。</li>
+  </ul>
+  <pre><code>import math
+def sin_taylor(x, terms=5):
+    s = 0
+    for k in range(terms):
+        s += (-1)**k * x**(2*k+1) / math.factorial(2*k+1)
+    return s
+for x in [0.5, 1.0, 2.0]:
+    print(f"x={x}: 泰勒={sin_taylor(x):.8f}, math.sin={math.sin(x):.8f}")</code></pre>
+  <label class="done-row"><input type="checkbox" data-ch="c6"> 第 6 章已掌握</label>
+</section>
+
+<!-- ==================== 附录 ==================== -->
+<section id="appendix">
+  <h2><span class="no">附录</span>速查与推荐资源</h2>
+  <h3>与 28 天计划的对应关系</h3>
+  <table>
+    <tr><th>清单天数</th><th>对应本教程</th></tr>
+    <tr><td>第 1 周（极限）</td><td>第 1、2 章</td></tr>
+    <tr><td>第 2 周（导数）</td><td>第 3 章</td></tr>
+    <tr><td>第 3 周（积分 + 科学计算包）</td><td>第 4 章</td></tr>
+    <tr><td>第 4 周（多元 / 级数 / 项目）</td><td>第 5、6 章</td></tr>
+  </table>
+  <h3>值得看的外部资源</h3>
+  <ul>
+    <li><b>3Blue1Brown《微积分的本质》</b>（B 站有官方搬运）—— 动画讲直觉，和本教程的思路最搭，强烈推荐配合看。</li>
+    <li><b>MIT 18.01 Single Variable Calculus</b>（MIT OpenCourseWare，有中文字幕）—— 想系统啃时的经典公开课。</li>
+    <li><b>SymPy 官方文档</b> —— 符号求导、积分、解方程的速查手册。</li>
+    <li><b>Khan Academy 微积分</b> —— 每个小知识点配练习题，适合查漏补缺。</li>
+  </ul>
+  <div class="card warn">
+    <div class="k">关于"看懂"和"会做"</div>
+    <p>数学只看懂不够，必须动手算。每章的自测题请真的在纸上算一遍，再跑代码核对。卡住就随时来问，我给你掰开讲。</p>
+  </div>
+  <label class="done-row"><input type="checkbox" data-ch="c7"> 导读与附录已读</label>
+</section>
+
+<div class="footer">高等数学详细教程 · 为 Leo 定制 · 进度仅保存在本机浏览器 · 支持打印为 PDF</div>
+</main>
+</div>
+<a href="#" class="topbtn">回到顶部 ↑</a>
+
+<script>
+/* ---- 进度保存 ---- */
+var K='math-tutorial-progress-v1';
+var boxes=document.querySelectorAll('.done-row input');
+var saved={}; try{saved=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+boxes.forEach(function(c){ c.checked=!!saved[c.dataset.ch]; });
+function prog(){
+  var n=0; boxes.forEach(function(c){ if(c.checked)n++; });
+  document.getElementById('cnt').textContent=n+' / '+boxes.length;
+  document.getElementById('bar').style.width=(n/boxes.length*100)+'%';
+  var s={}; boxes.forEach(function(c){ s[c.dataset.ch]=c.checked; });
+  try{localStorage.setItem(K,JSON.stringify(s));}catch(e){}
+}
+boxes.forEach(function(c){ c.onchange=prog; }); prog();
+
+/* ---- 通用画布配色（跟随主题）---- */
+function colors(){
+  var cs=getComputedStyle(document.documentElement);
+  return {
+    text:cs.getPropertyValue('--text').trim(),
+    muted:cs.getPropertyValue('--muted').trim(),
+    border:cs.getPropertyValue('--border').trim(),
+    bg:cs.getPropertyValue('--bg').trim(),
+    s1:cs.getPropertyValue('--s1').trim(),
+    s2:cs.getPropertyValue('--s2').trim(),
+    s3:cs.getPropertyValue('--s3').trim(),
+    s4:cs.getPropertyValue('--s4').trim()
+  };
+}
+function dpi(cv){
+  var r=window.devicePixelRatio||1, w=cv.width, h=cv.height;
+  cv.style.height=(h/2)+'px';
+  cv.width=w*r; cv.height=h*r;
+  var ctx=cv.getContext('2d'); ctx.scale(r,r);
+  return [ctx,w,h];
+}
+
+/* ---- 交互 1：1/n 趋近 0 ---- */
+function draw1(){
+  var cv=document.getElementById('cv1'); var a=dpi(cv), ctx=a[0], W=a[1], H=a[2], C=colors();
+  var n=+document.getElementById('s1').value, v=1/n;
+  document.getElementById('v1').textContent=n;
+  ctx.clearRect(0,0,W,H);
+  var x0=60, x1=W-40, ymid=H/2;
+  ctx.strokeStyle=C.border; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(x0,ymid); ctx.lineTo(x1,ymid); ctx.stroke();
+  // 刻度
+  [0,0.25,0.5,0.75,1].forEach(function(t){
+    var x=x0+t*(x1-x0);
+    ctx.beginPath(); ctx.moveTo(x,ymid-5); ctx.lineTo(x,ymid+5); ctx.stroke();
+    ctx.fillStyle=C.muted; ctx.font='12px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(t.toFixed(2),x,ymid+22);
+  });
+  // 目标 0（空心圈）
+  ctx.strokeStyle=C.s3; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x0,ymid,7,0,7); ctx.stroke();
+  // 当前点
+  var px=x0+v*(x1-x0);
+  ctx.fillStyle=C.s1; ctx.beginPath(); ctx.arc(px,ymid,7,0,7); ctx.fill();
+  ctx.fillStyle=C.muted; ctx.font='12px sans-serif'; ctx.textAlign='left';
+  ctx.fillText('0 (极限)',x0,26);
+  document.getElementById('ro1').innerHTML='n = <b>'+n+'</b> &nbsp; 1/n = <b>'+v.toFixed(6)+'</b> &nbsp; 距 0 还有 <b>'+v.toFixed(6)+'</b>';
+}
+document.getElementById('s1').oninput=draw1;
+
+/* ---- 交互 2：割线逼近切线 ---- */
+function draw2(){
+  var cv=document.getElementById('cv2'); var a=dpi(cv), ctx=a[0], W=a[1], H=a[2], C=colors();
+  var dxRaw=+document.getElementById('s2').value/100, a0=1, y0=a0*a0;
+  document.getElementById('v2').textContent=(dxRaw>=0?'+':'')+dxRaw.toFixed(2);
+  ctx.clearRect(0,0,W,H);
+  var X=function(x){return W/2+x*70;}, Y=function(y){return H-30-y*45;};
+  // 网格
+  ctx.strokeStyle=C.border; ctx.lineWidth=0.5;
+  for(var gx=-4;gx<=4;gx++){ctx.beginPath();ctx.moveTo(X(gx),0);ctx.lineTo(X(gx),H);ctx.stroke();}
+  for(var gy=-1;gy<=5;gy++){ctx.beginPath();ctx.moveTo(0,Y(gy));ctx.lineTo(W,Y(gy));ctx.stroke();}
+  // 坐标轴
+  ctx.strokeStyle=C.muted; ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(W,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),H);ctx.stroke();
+  // 曲线 y=x²
+  ctx.strokeStyle=C.s1; ctx.lineWidth=2; ctx.beginPath();
+  for(var x=-5;x<=5;x+=0.05){ if(x===-5)ctx.moveTo(X(x),Y(x*x)); else ctx.lineTo(X(x),Y(x*x)); }
+  ctx.stroke();
+  var x1=a0+dxRaw, y1=x1*x1, slope=(y1-y0)/dxRaw;
+  // 切线（斜率 2a0 = 2）
+  ctx.strokeStyle=C.s3; ctx.lineWidth=2; ctx.beginPath();
+  ctx.moveTo(X(-5),Y(y0+2*(-5-a0))); ctx.lineTo(X(5),Y(y0+2*(5-a0))); ctx.stroke();
+  // 割线（延长到画面）
+  ctx.strokeStyle=C.s2; ctx.lineWidth=1.5; ctx.setLineDash([6,4]); ctx.beginPath();
+  ctx.moveTo(X(-5),Y(y0+slope*(-5-a0))); ctx.lineTo(X(5),Y(y0+slope*(5-a0))); ctx.stroke();
+  ctx.setLineDash([]);
+  // 两点
+  ctx.fillStyle=C.s1; ctx.beginPath();ctx.arc(X(a0),Y(y0),5,0,7);ctx.fill();
+  ctx.fillStyle=C.s2; ctx.beginPath();ctx.arc(X(x1),Y(y1),5,0,7);ctx.fill();
+  ctx.fillStyle=C.muted;ctx.font='12px sans-serif';ctx.textAlign='left';
+  ctx.fillText('蓝：y=x²   绿：切线(斜率2)   橙虚线：割线',12,20);
+  document.getElementById('ro2').innerHTML='Δx = <b>'+dxRaw.toFixed(2)+'</b> &nbsp; 割线斜率 = <b>'+slope.toFixed(4)+'</b> &nbsp; 目标导数 f′(1) = <b>2</b>';
+}
+document.getElementById('s2').oninput=draw2;
+
+/* ---- 交互 3：黎曼和 ---- */
+function draw3(){
+  var cv=document.getElementById('cv3'); var a=dpi(cv), ctx=a[0], W=a[1], H=a[2], C=colors();
+  var n=+document.getElementById('s3').value;
+  document.getElementById('v3').textContent=n;
+  ctx.clearRect(0,0,W,H);
+  var L=60,R=W-30,B=H-30,T=30, X=function(x){return L+x*(R-L);}, Y=function(y){return B-y*(B-T);};
+  ctx.strokeStyle=C.muted;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(L,B);ctx.lineTo(R,B);ctx.moveTo(L,T);ctx.lineTo(L,B);ctx.stroke();
+  var dx=1/n, sum=0;
+  for(var i=0;i<n;i++){
+    var xl=i*dx, xr=(i+1)*dx, h=xr*xr; sum+=h*dx;
+    ctx.fillStyle=C.s1; ctx.globalAlpha=0.25;
+    ctx.fillRect(X(xl),Y(h),X(xr)-X(xl),B-Y(h));
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=C.s1; ctx.lineWidth=0.8;
+    ctx.strokeRect(X(xl),Y(h),X(xr)-X(xl),B-Y(h));
+  }
+  ctx.strokeStyle=C.s3;ctx.lineWidth=2;ctx.beginPath();
+  for(var x=0;x<=1;x+=0.01){ if(x===0)ctx.moveTo(X(x),Y(x*x)); else ctx.lineTo(X(x),Y(x*x)); }
+  ctx.stroke();
+  ctx.fillStyle=C.muted;ctx.font='12px sans-serif';ctx.textAlign='left';
+  ctx.fillText('y = x²  区间 [0, 1]',L+8,T);
+  document.getElementById('ro3').innerHTML='切片数 n = <b>'+n+'</b> &nbsp; 矩形总面积 = <b>'+sum.toFixed(6)+'</b> &nbsp; 精确值 1/3 ≈ <b>0.333333</b> &nbsp; 误差 = <b>'+Math.abs(sum-1/3).toFixed(6)+'</b>';
+}
+document.getElementById('s3').oninput=draw3;
+
+function drawAll(){ draw1(); draw2(); draw3(); }
+window.addEventListener('resize',drawAll);
+window.addEventListener('widget:themechange',drawAll);
+drawAll();
+</script>
+</body>
+</html>
