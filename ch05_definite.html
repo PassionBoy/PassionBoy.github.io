@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第 5 章 定积分及其应用 · 高等数学详尽讲义</title>
+<link rel="stylesheet" href="style.css">
+<script src="password.js"></script>
+<script src="gate.js"></script>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand"><a href="index.html">高等数学详尽讲义</a></div>
+  <div class="brand-sub">Vol.1 单变量微积分</div>
+  <div class="prog">章节进度 <b id="cnt">0 / 5</b><div class="bar"><i id="bar"></i></div></div>
+  <div class="grp">第一卷 · 单变量微积分</div>
+  <a href="index.html">课程总目录</a>
+  <a href="ch01_limit.html">第 1 章 函数与极限</a>
+  <a href="ch02_derivative.html">第 2 章 导数与微分</a>
+  <a href="ch03_application.html">第 3 章 中值定理与导数应用</a>
+  <a href="ch04_indefinite.html">第 4 章 不定积分</a>
+  <a href="ch05_definite.html" class="active">第 5 章 定积分及其应用</a>
+  <div class="grp">本章目录</div>
+  <a href="#s1" class="sub">5.1 定积分的定义</a>
+  <a href="#s2" class="sub">5.2 可积条件与性质</a>
+  <a href="#s3" class="sub">5.3 微积分基本定理</a>
+  <a href="#s4" class="sub">5.4 定积分换元与分部</a>
+  <a href="#s5" class="sub">5.5 反常积分</a>
+  <a href="#s6" class="sub">5.6 几何与物理应用</a>
+  <a href="#s7" class="sub">例题精解</a>
+  <a href="#s8" class="sub">Python 验证</a>
+  <a href="#s9" class="sub">课后习题</a>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">总目录</a> / 第 5 章</div>
+<div class="hero">
+  <div class="kicker">CHAPTER 05</div>
+  <h1>定积分及其应用</h1>
+  <p>微积分最辉煌的一章：把"无限切碎再相加"和"求导的逆运算"这两个看似毫无关系的问题，用一个公式连成一体。</p>
+</div>
+
+<h2 id="s1">5.1 定积分的定义</h2>
+<div class="box def">
+  <div class="k">定义 5.1 · 黎曼积分</div>
+  <p>设 <code>f(x)</code> 在 [a,b] 有界。任意分割 <code>a = x₀ &lt; x₁ &lt; ... &lt; xₙ = b</code>，在每个小区间 <code>[x<sub>i−1</sub>, x<sub>i</sub>]</code> 任取一点 <code>ξ<sub>i</sub></code>，记 <code>Δx<sub>i</sub> = x<sub>i</sub> − x<sub>i−1</sub></code>，λ = max Δx<sub>i</sub>。作和
+    <div class="formula">S = Σ<sub>i=1</sub><sup>n</sup> f(ξ<sub>i</sub>) Δx<sub>i</sub></div>
+    若当 <code>λ → 0</code> 时，无论怎么分割、怎么取 <code>ξ<sub>i</sub></code>，S 总趋于同一个极限 <code>I</code>，则称 <code>f</code> 在 [a,b] <b>可积</b>，<code>I</code> 称<b>定积分</b>：
+    <div class="formula">∫<sub>a</sub><sup>b</sup> f(x) dx = lim<sub>λ→0</sub> Σ<sub>i=1</sub><sup>n</sup> f(ξ<sub>i</sub>) Δx<sub>i</sub></div>
+  </p>
+</div>
+<p><b>三个要点：</b>① 定积分是一个<b>确定的数</b>（不像不定积分是函数族，没有 +C）；② <code>a, b</code> 称上下限，<code>∫</code> 是拉长的 S（sum）；③ <code>f(ξ<sub>i</sub>)Δx<sub>i</sub></code> 是"高 × 宽"的小矩形面积，所以定积分的几何原型是<b>带符号面积</b>。</p>
+<div class="ex">
+  <div class="q">例 5.1 · 用定义计算 ∫<sub>0</sub><sup>1</sup> x² dx</div>
+  <div class="sol"><b>等分</b> n 份：<code>Δx = 1/n</code>，取右端点 <code>ξ<sub>i</sub> = i/n</code>：
+    <div class="formula">S<sub>n</sub> = Σ (i/n)² · (1/n) = (1/n³) Σ i² = (1/n³) · n(n+1)(2n+1)/6</div>
+    <code>= (1/6)(1 + 1/n)(2 + 1/n) → (1/6)(1)(2) = 1/3</code>。</div>
+  <div class="ans"><b>答案：1/3</b>。这就是之前交互演示里矩形面积逼近的那个数。</div>
+</div>
+
+<h2 id="s2">5.2 可积条件与常用性质</h2>
+<div class="box thm">
+  <div class="k">定理 5.1 · 可积的充分条件</div>
+  <p>设 <code>f</code> 在 [a,b] 上：① 连续 ⟹ 必可积；② 有界且只有有限个间断点 ⟹ 必可积；③ 单调 ⟹ 必可积。</p>
+  <p class="mini"><b>必要条件</b>：可积必有界。所以无界函数（如 <code>1/x</code> 在 [0,1]）在通常意义下不可积，需用第 5.5 节的<b>反常积分</b>。</p>
+</div>
+<div class="box thm">
+  <div class="k">定理 5.2 · 常用性质</div>
+  <ol>
+    <li><code>∫<sub>a</sub><sup>a</sup> f dx = 0</code>；<code>∫<sub>a</sub><sup>b</sup> f dx = −∫<sub>b</sub><sup>a</sup> f dx</code>（上下限可交换，变号）</li>
+    <li><code>∫<sub>a</sub><sup>b</sup> [f±g] dx = ∫f dx ± ∫g dx</code>；<code>∫ kf dx = k∫f dx</code></li>
+    <li><code>∫<sub>a</sub><sup>b</sup> f dx = ∫<sub>a</sub><sup>c</sup> f dx + ∫<sub>c</sub><sup>b</sup> f dx</code>（<b>对积分区间可加</b>，c 可在区间外，只要可积）</li>
+    <li>若在 [a,b] 上 <code>f(x) ≥ 0</code>，则 <code>∫<sub>a</sub><sup>b</sup> f dx ≥ 0</code>；若 <code>f ≤ g</code> 则 <code>∫f ≤ ∫g</code>（保序性）</li>
+    <li><code>|∫<sub>a</sub><sup>b</sup> f dx| ≤ ∫<sub>a</sub><sup>b</sup> |f(x)| dx</code>（a&lt;b）</li>
+    <li><b>估值定理</b>：若 <code>m ≤ f(x) ≤ M</code>，则 <code>m(b−a) ≤ ∫<sub>a</sub><sup>b</sup> f dx ≤ M(b−a)</code></li>
+    <li><b>积分中值定理</b>：若 f 在 [a,b] 连续，则 ∃ξ∈[a,b] 使
+      <div class="formula">∫<sub>a</sub><sup>b</sup> f(x) dx = f(ξ)(b − a)</div>
+      <span class="note">直觉：曲线下的面积 = 某个"平均高度" × 宽度。</span></li>
+  </ol>
+</div>
+<div class="box tip">
+  <div class="k">对称区间上的奇偶化简（超常用）</div>
+  <p>若 <code>f</code> 在 [−a, a] 连续，则
+    <div class="formula">∫<sub>−a</sub><sup>a</sup> f(x) dx = { 0, f 为奇函数； 2∫<sub>0</sub><sup>a</sup> f(x) dx, f 为偶函数 }</div>
+  </p>
+  <p>例：<code>∫<sub>−1</sub><sup>1</sup> x³ cos x dx = 0</code>（奇 × 偶 = 奇，直接得 0，不用算）。</p>
+</div>
+
+<h2 id="s3">5.3 微积分基本定理</h2>
+<div class="box thm">
+  <div class="k">定理 5.3 · 变上限积分函数</div>
+  <p>若 <code>f(x)</code> 在 [a,b] 连续，令 <code>Φ(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt</code>（x∈[a,b]），则 <code>Φ(x)</code> 可导，且
+    <div class="formula">Φ′(x) = d/dx ∫<sub>a</sub><sup>x</sup> f(t) dt = f(x)</div>
+  </p>
+  <div class="proof"><b>证明思路：</b><code>ΔΦ = ∫<sub>x</sub><sup>x+Δx</sup> f(t)dt</code>。由积分中值定理 <code>ΔΦ = f(ξ)Δx</code>（ξ 介于 x 与 x+Δx），故 <code>ΔΦ/Δx = f(ξ) → f(x)</code>（Δx→0 时 ξ→x，用 f 连续）。∎</div>
+  <p class="mini"><b>意义：</b>这条定理同时证明了"连续函数必有原函数"（原函数就是变上限积分），而且把求导与积分互为逆运算说死了。</p>
+</div>
+<div class="box thm">
+  <div class="k">定理 5.4 · 牛顿-莱布尼茨公式（微积分基本定理）</div>
+  <p>若 <code>F′(x) = f(x)</code> 且 <code>f</code> 在 [a,b] 连续，则
+    <div class="formula">∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a) = [F(x)]<sub>a</sub><sup>b</sup></div>
+  </p>
+  <div class="proof"><b>证明：</b>由定理 5.3，<code>Φ(x)=∫<sub>a</sub><sup>x</sup>f(t)dt</code> 也是 f 的原函数，故 <code>Φ(x) = F(x) + C</code>。代 x=a 得 <code>0 = F(a)+C ⟹ C = −F(a)</code>，故 <code>∫<sub>a</sub><sup>b</sup>f = Φ(b) = F(b)−F(a)</code>。∎</div>
+</div>
+<div class="ex">
+  <div class="q">例 5.2 · 求变上限函数的导数：① Φ(x)=∫<sub>0</sub><sup>x</sup> e<sup>t²</sup>dt；② Ψ(x)=∫<sub>x</sub><sup>2x</sup> sin t dt</div>
+  <div class="sol">① 直接套定理：<code>Φ′(x) = e<sup>x²</sup></code>（注意 <code>e<sup>t²</sup></code> 没有初等原函数，但它的变上限积分照样能求导！）。</div>
+  <div class="sol">② 拆成 <code>∫<sub>x</sub><sup>0</sup> + ∫<sub>0</sub><sup>2x</sup> = −∫<sub>0</sub><sup>x</sup> sin t dt + ∫<sub>0</sub><sup>2x</sup> sin t dt</code>，再用链式法则：
+    <div class="formula">Ψ′(x) = −sin x + sin(2x) · (2x)′ = −sin x + 2 sin(2x)</div></div>
+  <div class="ans"><b>通用公式：</b><code>d/dx ∫<sub>α(x)</sub><sup>β(x)</sup> f(t)dt = f(β(x))β′(x) − f(α(x))α′(x)</code>。</div>
+</div>
+
+<h2 id="s4">5.4 定积分的换元与分部</h2>
+<div class="box tip">
+  <div class="k">定积分换元：一定要同步改上下限！</div>
+  <p>令 <code>x = φ(t)</code>（φ 在 [α,β] 单调可导，<code>φ(α)=a, φ(β)=b</code>），则
+    <div class="formula">∫<sub>a</sub><sup>b</sup> f(x) dx = ∫<sub>α</sub><sup>β</sup> f(φ(t)) φ′(t) dt</div>
+  </p>
+  <p><b>优势：</b>换了限就不用把 t 代回 x，直接算新限上的原函数值，比不定积分更利索。</p>
+</div>
+<div class="formula">∫<sub>a</sub><sup>b</sup> u dv = [uv]<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> v du</div>
+<div class="ex">
+  <div class="q">例 5.3 · 求 ∫<sub>0</sub><sup>1</sub> x√(1+x²) dx</div>
+  <div class="sol">令 <code>u = 1+x², du = 2x dx</code>；换限：x=0→u=1，x=1→u=2：
+    <div class="formula">= ½∫<sub>1</sub><sup>2</sup> u<sup>1/2</sup> du = ½ · (2/3)[u<sup>3/2</sup>]<sub>1</sub><sup>2</sup> = (1/3)(2√2 − 1)</div></div>
+  <div class="ans"><b>答案：(2√2 − 1)/3</b>。注意上下限已换成 u 的，无需代回 x。</div>
+</div>
+
+<h2 id="s5">5.5 反常积分</h2>
+<p>定积分要求<b>区间有限、函数有界</b>。突破这两条限制就是反常积分（广义积分），用<b>极限</b>定义：</p>
+<table>
+  <tr><th>类型</th><th>定义</th><th>收敛判定</th></tr>
+  <tr><td>无穷限 <code>∫<sub>a</sub><sup>+∞</sup> f dx</code></td><td><code>lim<sub>t→+∞</sub> ∫<sub>a</sub><sup>t</sup> f dx</code></td><td>极限存在（有限）则收敛</td></tr>
+  <tr><td>无界函数（瑕积分）<code>∫<sub>a</sub><sup>b</sup> f dx</code>，a 为瑕点</td><td><code>lim<sub>t→a⁺</sub> ∫<sub>t</sub><sup>b</sup> f dx</code></td><td>极限存在则收敛</td></tr>
+</table>
+<div class="box thm">
+  <div class="k">定理 5.5 · p-积分的敛散性（必须记牢）</div>
+  <div class="formula">
+    ① ∫<sub>1</sub><sup>+∞</sup> dx/x<sup>p</sup> &nbsp;：p &gt; 1 收敛（=1/(p−1)），p ≤ 1 发散<br>
+    ② ∫<sub>0</sub><sup>1</sup> dx/x<sup>p</sup> &nbsp;&nbsp;：p &lt; 1 收敛（=1/(1−p)），p ≥ 1 发散
+  </div>
+  <p class="mini"><b>直觉：</b>无穷远处要衰减得足够快（p&gt;1）面积才有限；瑕点 0 处奇性要足够弱（p&lt;1）面积才有限。<code>∫<sub>1</sub><sup>∞</sup> 1/x dx = ∞</code> 而 <code>∫<sub>1</sub><sup>∞</sup> 1/x² dx = 1</code>，分界线就是 p=1。</p>
+</div>
+<div class="box tip">
+  <div class="k">比较判别法</div>
+  <p>若 <code>0 ≤ f(x) ≤ g(x)</code>：<code>∫g</code> 收敛 ⟹ <code>∫f</code> 收敛；<code>∫f</code> 发散 ⟹ <code>∫g</code> 发散。<br>
+  <b>极限形式更实用：</b>若 <code>lim f(x)/g(x) = c ∈ (0, +∞)</code>，则 <code>∫f</code> 与 <code>∫g</code> <b>同敛散</b>。例如判别 <code>∫<sub>1</sub><sup>∞</sup> dx/(x²+x)</code>：与 <code>1/x²</code> 比，比值 → 1，故收敛。</p>
+</div>
+
+<h2 id="s6">5.6 几何与物理应用（微元法）</h2>
+<div class="box intu">
+  <div class="k">微元法：把"切碎相加"写成积分的万能模板</div>
+  <p>① 在区间微段 <code>[x, x+dx]</code> 上写出所求量的<b>微元</b> <code>dU = （某个密度/高/面积）× dx</code>；② 对 <code>dU</code> 在整个区间积分。<b>难点永远是第 ① 步写出正确的 dU</b>。</p>
+</div>
+<table>
+  <tr><th>所求量</th><th>微元 dU</th></tr>
+  <tr><td>平面图形面积（y 上、y 下之间）</td><td><code>[f(x) − g(x)] dx</code></td></tr>
+  <tr><td>旋转体体积（绕 x 轴）</td><td><code>π[f(x)]² dx</code>（圆盘法）</td></tr>
+  <tr><td>旋转体体积（绕 x 轴，空心）</td><td><code>π([f(x)]² − [g(x)]²) dx</code>（圆环法）</td></tr>
+  <tr><td>平行截面面积已知的立体体积</td><td><code>A(x) dx</code></td></tr>
+  <tr><td>光滑曲线弧长</td><td><code>√(1 + [f′(x)]²) dx</code></td></tr>
+  <tr><td>变力沿直线做功</td><td><code>F(x) dx</code></td></tr>
+</table>
+
+<h2 id="s7">例题精解</h2>
+<div class="ex">
+  <div class="q">例 5.4 · 求抛物线 y = x² 与 y = x 围成的图形面积</div>
+  <div class="sol">先求交点：<code>x² = x ⟹ x=0, 1</code>。在 [0,1] 上 <code>x ≥ x²</code>（上曲线是 y=x）：
+    <div class="formula">A = ∫<sub>0</sub><sup>1</sup> (x − x²) dx = [x²/2 − x³/3]<sub>0</sub><sup>1</sup> = 1/2 − 1/3 = 1/6</div></div>
+  <div class="ans"><b>答案：1/6</b>。画个草图确认谁在上谁在下，避免减反。</div>
+</div>
+<div class="ex">
+  <div class="q">例 5.5 · 求 y = x² (0≤x≤1) 绕 x 轴旋转一周所得旋转体体积</div>
+  <div class="sol">圆盘微元 <code>dV = π y² dx = π x⁴ dx</code>：
+    <div class="formula">V = π∫<sub>0</sub><sup>1</sup> x⁴ dx = π[x⁵/5]<sub>0</sub><sup>1</sup> = π/5</div></div>
+  <div class="ans"><b>答案：π/5</b>。</div>
+</div>
+<div class="ex">
+  <div class="q">例 5.6 · 判别 ∫<sub>1</sub><sup>+∞</sup> dx / (x√(x²+1)) 的敛散性</div>
+  <div class="sol">x→∞ 时分母 <code>x√(x²+1) ~ x·x = x²</code>，即被积函数 <code>~ 1/x²</code>。</div>
+  <div class="sol">严格地：<code>lim<sub>x→∞</sub> [1/(x√(x²+1))] / (1/x²) = lim x/√(x²+1) = 1 ∈ (0,∞)</code>，与 <code>∫<sub>1</sub><sup>∞</sup> 1/x² dx</code> 同敛散，后者收敛。</div>
+  <div class="ans"><b>结论：收敛</b>。</div>
+</div>
+
+<h2 id="s8">Python 验证</h2>
+<pre><code># ch05_verify.py —— 符号积分、数值积分、变上限求导
+import sympy as sp
+import numpy as np
+x, t = sp.symbols('x t', positive=True)
+print("1) ∫₀¹ x² dx =", sp.integrate(x**2, (x, 0, 1)))
+print("2) ∫₀¹ x√(1+x²) dx =", sp.integrate(x*sp.sqrt(1+x**2), (x, 0, 1)))
+print("3) ∫₁^∞ 1/x² dx =", sp.integrate(1/x**2, (x, 1, sp.oo)))
+print("4) d/dx ∫₀ˣ e^(t²) dt =", sp.diff(sp.Integral(sp.exp(t**2), (t, 0, x)), x))
+
+# 数值积分（梯形法）逼近 ∫₀¹ x² dx
+xs = np.linspace(0, 1, 1001)
+print("5) 梯形法:", np.trapezoid(xs**2, xs), " 精确值 0.333333...")
+
+# 旋转体体积 π∫₀¹ (x²)² dx = π/5
+print("6) 旋转体体积系数:", sp.integrate(x**4, (x, 0, 1)), "→ π/5")</code></pre>
+
+<h2 id="s9">课后习题</h2>
+<details class="exercise"><summary>1. ∫<sub>−1</sub><sup>1</sup> (x³ + x²) dx</summary><div class="ans">x³ 奇函数积分为 0；∫<sub>−1</sub><sup>1</sup>x²dx = 2∫<sub>0</sub><sup>1</sup>x²dx = <b>2/3</b>。</div></details>
+<details class="exercise"><summary>2. ∫<sub>0</sub><sup>π/2</sup> sin x cos²x dx</summary><div class="ans">凑 <code>d(cos x) = −sin x dx</code>，换限 x=0→u=1, x=π/2→u=0：<code>−∫<sub>1</sub><sup>0</sup>u²du = ∫<sub>0</sub><sup>1</sup>u²du = <b>1/3</b></code>。</div></details>
+<details class="exercise"><summary>3. ∫<sub>0</sub><sup>1</sup> x e<sup>x</sup> dx</summary><div class="ans">分部：<code>[x e<sup>x</sup> − e<sup>x</sup>]<sub>0</sub><sup>1</sup> = (e−e) − (0−1) = <b>1</b></code>。</div></details>
+<details class="exercise"><summary>4. 求 d/dx ∫<sub>x²</sub><sup>0</sup> cos(t²) dt</summary><div class="ans">先交换限：<code>−d/dx∫<sub>0</sub><sup>x²</sup>cos(t²)dt = −cos(x⁴)·2x = <b>−2x cos(x⁴)</b></code>。</div></details>
+<details class="exercise"><summary>5. 判别 ∫<sub>1</sub><sup>∞</sup> dx / (x<sup>0.5</sup> + x) 的敛散性</summary><div class="ans">与 <code>1/x</code> 比：lim = 1，而 ∫1/x 发散 ⟹ <b>发散</b>。（注意 x→∞ 时分母主导项是 x，不是 x<sup>0.5</sup>！）</div></details>
+<details class="exercise"><summary>6. 求 y = √x 与 y = x 围成图形的面积</summary><div class="ans">交点 (0,0),(1,1)；[0,1] 上 √x ≥ x。<code>∫<sub>0</sub><sup>1</sup>(√x − x)dx = 2/3 − 1/2 = <b>1/6</b></code>。</div></details>
+<details class="exercise"><summary>7. 求 y = sin x (0≤x≤π) 与 x 轴围成图形绕 x 轴旋转的体积</summary><div class="ans"><code>V = π∫<sub>0</sub><sup>π</sup>sin²x dx = π · π/2 = <b>π²/2</b></code>。</div></details>
+<details class="exercise"><summary>8. 用定义或夹逼说明 ∫<sub>0</sub><sup>1</sup> 1/x dx 发散</summary><div class="ans"><code>∫<sub>t</sub><sup>1</sup>1/x dx = −ln t → +∞</code>（t→0⁺），故发散。与 p-积分 p=1 的临界情形一致。</div></details>
+
+<label class="chk"><input type="checkbox" data-ch="ch05"> 本章已学完（含习题动手做过）</label>
+
+<div class="pager">
+  <a href="ch04_indefinite.html">← 第 4 章 不定积分</a>
+  <a href="index.html">返回总目录 →</a>
+</div>
+<div class="footer">第 5 章 · 定积分及其应用 · 进度保存在本机浏览器 · 第一卷完</div>
+</main>
+</div>
+<script>
+var K='math-course-progress-v1', s={}; try{s=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+function upd(){
+  var n=0; document.querySelectorAll('.chk input').forEach(function(c){if(c.checked)n++;});
+  document.getElementById('cnt').textContent=n+' / 5';
+  document.getElementById('bar').style.width=(n/5*100)+'%';
+  var o={}; document.querySelectorAll('.chk input').forEach(function(c){o[c.dataset.ch]=c.checked;});
+  try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}
+}
+document.querySelectorAll('.chk input').forEach(function(c){c.checked=!!s[c.dataset.ch];c.onchange=upd;});
+upd();
+</script>
+</body>
+</html>
