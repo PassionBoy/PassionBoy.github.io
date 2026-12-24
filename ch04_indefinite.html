@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第 4 章 不定积分 · 高等数学详尽讲义</title>
+<link rel="stylesheet" href="style.css">
+<script src="password.js"></script>
+<script src="gate.js"></script>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand"><a href="index.html">高等数学详尽讲义</a></div>
+  <div class="brand-sub">Vol.1 单变量微积分</div>
+  <div class="prog">章节进度 <b id="cnt">0 / 5</b><div class="bar"><i id="bar"></i></div></div>
+  <div class="grp">第一卷 · 单变量微积分</div>
+  <a href="index.html">课程总目录</a>
+  <a href="ch01_limit.html">第 1 章 函数与极限</a>
+  <a href="ch02_derivative.html">第 2 章 导数与微分</a>
+  <a href="ch03_application.html">第 3 章 中值定理与导数应用</a>
+  <a href="ch04_indefinite.html" class="active">第 4 章 不定积分</a>
+  <a href="ch05_definite.html">第 5 章 定积分及其应用</a>
+  <div class="grp">本章目录</div>
+  <a href="#s1" class="sub">4.1 原函数与不定积分</a>
+  <a href="#s2" class="sub">4.2 基本积分表</a>
+  <a href="#s3" class="sub">4.3 第一类换元法（凑微分）</a>
+  <a href="#s4" class="sub">4.4 第二类换元法</a>
+  <a href="#s5" class="sub">4.5 分部积分法</a>
+  <a href="#s6" class="sub">4.6 有理函数积分</a>
+  <a href="#s7" class="sub">例题精解</a>
+  <a href="#s8" class="sub">Python 验证</a>
+  <a href="#s9" class="sub">课后习题</a>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">总目录</a> / 第 4 章</div>
+<div class="hero">
+  <div class="kicker">CHAPTER 04</div>
+  <h1>不定积分</h1>
+  <p>积分是求导的逆运算。和求导不同，积分没有万能算法，靠的是"识别模式 + 熟练套路"。本章把每种方法的适用信号讲清楚。</p>
+</div>
+
+<h2 id="s1">4.1 原函数与不定积分</h2>
+<div class="box def">
+  <div class="k">定义 4.1</div>
+  <p>若在区间 I 上 <code>F′(x) = f(x)</code>，称 <code>F</code> 是 <code>f</code> 在 I 上的一个<b>原函数</b>。<code>f</code> 的<b>全体原函数</b> <code>F(x) + C</code>（C 为任意常数）称<b>不定积分</b>，记作
+    <div class="formula">∫ f(x) dx = F(x) + C</div>
+  </p>
+</div>
+<div class="box thm">
+  <div class="k">定理 4.1 · 原函数存在定理</div>
+  <p>若 <code>f(x)</code> 在区间 I 上<b>连续</b>，则 <code>f</code> 在 I 上必存在原函数。（第 5 章用变上限积分给出构造性证明。）</p>
+  <p class="mini">注意：有原函数不一定连续（如某些带振荡间断的函数），但"连续"是最常用的充分条件。另外不是所有函数都有初等原函数，如 <code>∫e<sup>−x²</sup>dx</code>、<code>∫sin x/x dx</code> 无法用初等函数表示（但定积分可数值计算）。</p>
+</div>
+<div class="box intu">
+  <div class="k">为什么一定要加 + C？</div>
+  <p>因为 <code>(F(x)+C)′ = F′(x) = f(x)</code>，任意常数求导都消失。由第 3 章拉格朗日推论：若两个函数导数相同，它们只差一个常数——所以 <code>F(x)+C</code> 已经穷尽了全部原函数。</p>
+</div>
+<h3>不定积分的线性性质</h3>
+<div class="formula">∫[f(x) ± g(x)]dx = ∫f(x)dx ± ∫g(x)dx &nbsp;|&nbsp; ∫k f(x)dx = k∫f(x)dx (k ≠ 0)</div>
+<p class="mini">验证方法：<b>把结果求导，看是否回到被积函数</b>。这是检查积分答案的唯一金标准，务必养成习惯。</p>
+
+<h2 id="s2">4.2 基本积分表（由求导表倒推）</h2>
+<table>
+  <tr><th>∫f(x)dx</th><th>结果</th><th>∫f(x)dx</th><th>结果</th></tr>
+  <tr><td>∫k dx</td><td>kx + C</td><td>∫1/x dx</td><td>ln|x| + C</td></tr>
+  <tr><td>∫x<sup>μ</sup> dx (μ≠−1)</td><td>x<sup>μ+1</sup>/(μ+1) + C</td><td>∫e<sup>x</sup> dx</td><td>e<sup>x</sup> + C</td></tr>
+  <tr><td>∫sin x dx</td><td>−cos x + C</td><td>∫a<sup>x</sup> dx</td><td>a<sup>x</sup>/ln a + C</td></tr>
+  <tr><td>∫cos x dx</td><td>sin x + C</td><td>∫sec<sup>2</sup>x dx</td><td>tan x + C</td></tr>
+  <tr><td>∫csc<sup>2</sup>x dx</td><td>−cot x + C</td><td>∫1/√(1−x²) dx</td><td>arcsin x + C</td></tr>
+  <tr><td>∫1/(1+x²) dx</td><td>arctan x + C</td><td>∫sec x tan x dx</td><td>sec x + C</td></tr>
+</table>
+<div class="box warn">
+  <div class="k">最常见的错</div>
+  <p>① <code>∫1/x dx = ln|x| + C</code>，<b>绝对值不能丢</b>（x&lt;0 时 ln x 无定义，但 (ln|x|)′ = 1/x 对 x≠0 都对）。<br>
+  ② <code>∫x<sup>μ</sup> dx</code> 只在 <code>μ ≠ −1</code> 时成立；μ=−1 就是上一条的对数。<br>
+  ③ 别忘 <code>+ C</code>。</p>
+</div>
+
+<h2 id="s3">4.3 第一类换元法（凑微分）</h2>
+<div class="box intu">
+  <div class="k">本质：链式法则倒过来</div>
+  <p>若 <code>F′(u) = f(u)</code>，则 <code>[F(g(x))]′ = f(g(x))·g′(x)</code>。所以看到形如 <code>f(g(x))·g′(x)</code> 的被积函数，直接凑成 <code>∫f(u)du</code>。</p>
+</div>
+<div class="formula">
+  ∫ f(g(x))g′(x) dx = ∫ f(u) du = F(u) + C = F(g(x)) + C &nbsp;（令 u = g(x)）
+</div>
+<p><b>识别信号：</b>被积函数里有一块"复合函数"，同时旁边正好（或差一个常数倍）出现<b>内层的导数</b>。</p>
+<table>
+  <tr><th>看到的组合</th><th>凑成</th></tr>
+  <tr><td><code>cos x · f(sin x)</code></td><td><code>d(sin x)</code></td></tr>
+  <tr><td><code>2x · f(x²)</code></td><td><code>d(x²)</code></td></tr>
+  <tr><td><code>e<sup>x</sup> · f(e<sup>x</sup>)</code></td><td><code>d(e<sup>x</sup>)</code></td></tr>
+  <tr><td><code>1/x · f(ln x)</code></td><td><code>d(ln x)</code></td></tr>
+  <tr><td><code>1/√(1−x²) · f(arcsin x)</code></td><td><code>d(arcsin x)</code></td></tr>
+</table>
+<div class="ex">
+  <div class="q">例 4.1 · 求 ∫ 2x/(1+x²) dx</div>
+  <div class="sol">分子 <code>2x</code> 正好是 <code>(1+x²)′</code>，令 <code>u = 1+x², du = 2x dx</code>：
+    <div class="formula">∫ 2x/(1+x²) dx = ∫ du/u = ln|u| + C = ln(1+x²) + C</div></div>
+  <div class="ans"><b>验算：</b><code>[ln(1+x²)]′ = 2x/(1+x²)</code> ✓。</div>
+</div>
+<div class="ex">
+  <div class="q">例 4.2 · 求 ∫ sin x cos x dx（一题三解，体会方法选择）</div>
+  <div class="sol"><b>解法 A（凑 d(sin x)）：</b><code>∫ sin x d(sin x) = sin²x/2 + C</code>。</div>
+  <div class="sol"><b>解法 B（凑 d(cos x)）：</b><code>∫ −cos x d(cos x) = −cos²x/2 + C</code>。</div>
+  <div class="sol"><b>解法 C（倍角）：</b><code>∫ ½ sin 2x dx = −¼ cos 2x + C</code>。</div>
+  <div class="ans">三个答案长得不一样，但<b>全部正确</b>——它们彼此只差常数（用 <code>sin²x+cos²x=1</code> 可互化）。<b>积分答案形式不唯一，验算求导即可。</b></div>
+</div>
+
+<h2 id="s4">4.4 第二类换元法</h2>
+<p>第一类换元是"凑出内层导数"，第二类则是<b>主动把 x 换成新变量</b> <code>x = φ(t)</code> 来消掉根号或复杂结构：</p>
+<div class="formula">∫ f(x) dx = ∫ f(φ(t)) φ′(t) dt = F(t) + C，最后把 t = φ⁻¹(x) 代回</div>
+<table>
+  <tr><th>被积函数含</th><th>令</th><th>用来消掉</th></tr>
+  <tr><td><code>√(a² − x²)</code></td><td><code>x = a sin t</code>（|t|&lt;π/2）</td><td><code>√(a²−x²) = a cos t</code></td></tr>
+  <tr><td><code>√(a² + x²)</code></td><td><code>x = a tan t</code>（|t|&lt;π/2）</td><td><code>√(a²+x²) = a sec t</code></td></tr>
+  <tr><td><code>√(x² − a²)</code></td><td><code>x = a sec t</code>（0&lt;t&lt;π/2）</td><td><code>√(x²−a²) = a tan t</code></td></tr>
+  <tr><td><code>√(ax+b)</code> 等一次根式</td><td><code>t = √(ax+b)</code>（有理化）</td><td>根号</td></tr>
+</table>
+<div class="ex">
+  <div class="q">例 4.3 · 求 ∫ dx / √(a² − x²)（a &gt; 0），顺便导出 arcsin 的积分公式</div>
+  <div class="sol">令 <code>x = a sin t</code>，则 <code>dx = a cos t dt</code>，<code>√(a²−x²) = a cos t</code>（因 |t|&lt;π/2，cos t&gt;0）：
+    <div class="formula">∫ dx/√(a²−x²) = ∫ (a cos t dt)/(a cos t) = ∫dt = t + C = arcsin(x/a) + C</div></div>
+  <div class="ans"><b>答案：arcsin(x/a) + C</b>。令 a=1 即得基本表里的 <code>∫dx/√(1−x²) = arcsin x + C</code>。</div>
+</div>
+<div class="box tip"><div class="k">倒代换</div><p>当分母次数明显高于分子（如 <code>∫dx/[x√(x²+a²)]</code>），可令 <code>x = 1/t</code> 把高次降到低次。</p></div>
+
+<h2 id="s5">4.5 分部积分法</h2>
+<div class="box intu">
+  <div class="k">本质：乘积求导法则倒过来</div>
+  <p><code>(uv)′ = u′v + uv′ ⟹ uv′ = (uv)′ − u′v</code>，两边积分：
+    <div class="formula">∫ u dv = uv − ∫ v du &nbsp;（其中 dv = v′dx, du = u′dx）</div>
+  </p>
+</div>
+<p><b>识别信号：</b>被积函数是<b>两类不同函数相乘</b>（多项式 × 三角 / 指数 / 对数 / 反三角）。</p>
+<div class="box tip">
+  <div class="k">选 u 的口诀：「反对幂指三」</div>
+  <p>优先级从高到低：<b>反</b>三角函数 &gt; <b>对</b>数函数 &gt; <b>幂</b>函数（多项式）&gt; <b>指</b>数函数 &gt; <b>三</b>角函数。<b>排在前面的选作 u</b>（求导会变简单），剩下的凑作 dv（要容易积分）。</p>
+  <p class="mini">原理：反三角、对数求导后变代数式（变简单）；指数、三角积分后还是自己（不会变复杂），适合放 dv。</p>
+</div>
+<div class="ex">
+  <div class="q">例 4.4 · 求 ∫ x e<sup>x</sup> dx</div>
+  <div class="sol">按口诀，幂函数 x 排在指数 eˣ 前 → 取 <code>u = x, dv = e<sup>x</sup>dx</code>，则 <code>du = dx, v = e<sup>x</sup></code>：
+    <div class="formula">∫ x e<sup>x</sup> dx = x e<sup>x</sup> − ∫ e<sup>x</sup> dx = x e<sup>x</sup> − e<sup>x</sup> + C = e<sup>x</sup>(x−1) + C</div></div>
+  <div class="ans"><b>验算：</b><code>[e<sup>x</sup>(x−1)]′ = e<sup>x</sup>(x−1) + e<sup>x</sup> = x e<sup>x</sup></code> ✓。</div>
+</div>
+<div class="ex">
+  <div class="q">例 4.5 · 求 ∫ ln x dx（只有一个函数，也能分部）</div>
+  <div class="sol">把 <code>1</code> 看作 dv：取 <code>u = ln x, dv = dx</code> → <code>du = dx/x, v = x</code>：
+    <div class="formula">∫ ln x dx = x ln x − ∫ x·(1/x)dx = x ln x − x + C</div></div>
+  <div class="ans"><b>套路：</b>单独的对数 / 反三角函数，一律 <code>u = 该函数, dv = dx</code>。</div>
+</div>
+<div class="box warn">
+  <div class="k">循环型分部</div>
+  <p><code>∫e<sup>x</sup>cos x dx</code> 分部两次后会回到原积分：<code>I = e<sup>x</sup>sin x − ∫e<sup>x</sup>sin x dx = e<sup>x</sup>sin x − (−e<sup>x</sup>cos x − I) ...</code>，移项解 <code>I = e<sup>x</sup>(sin x + cos x)/2 + C</code>。这类题要<b>两次选 u 保持同一类</b>，否则会绕回原地白做。</p>
+</div>
+
+<h2 id="s6">4.6 有理函数积分</h2>
+<p>有理函数 <code>R(x) = P(x)/Q(x)</code>（多项式之比）理论上<b>永远可积</b>，套路固定：</p>
+<ol>
+  <li>若分子次数 ≥ 分母次数，先多项式除法分出整式部分；</li>
+  <li>分母 <code>Q(x)</code> 在实数范围内分解为一次因式 <code>(ax+b)<sup>k</sup></code> 和二次不可约因式 <code>(ax²+bx+c)<sup>m</sup></code>（<code>b²−4ac&lt;0</code>）；</li>
+  <li>按<b>部分分式分解</b>写成若干简单分式之和：
+    <div class="formula">A/(ax+b), &nbsp; A/(ax+b)<sup>k</sup>, &nbsp; (Bx+C)/(ax²+bx+c), &nbsp; (Bx+C)/(ax²+bx+c)<sup>m</sup></div>
+  </li>
+  <li>逐项积分：第一类得对数，第二类得有理式，第三类凑微分得对数 + arctan，第四类用递推。</li>
+</ol>
+<div class="ex">
+  <div class="q">例 4.6 · 求 ∫ dx / (x² − 1)</div>
+  <div class="sol">分母分解 <code>(x−1)(x+1)</code>，设 <code>1/[(x−1)(x+1)] = A/(x−1) + B/(x+1)</code>。通分得 <code>1 = A(x+1) + B(x−1)</code>；令 x=1 得 A=1/2，令 x=−1 得 B=−1/2。</div>
+  <div class="sol">原式 <code>= ½∫[1/(x−1) − 1/(x+1)]dx = ½ln|x−1| − ½ln|x+1| + C</code>。</div>
+  <div class="ans"><b>答案：½ ln|(x−1)/(x+1)| + C</b>。</div>
+</div>
+<p class="mini"><b>三角有理式</b> <code>R(sin x, cos x)</code> 可用万能代换 <code>t = tan(x/2)</code> 化为有理函数（<code>sin x = 2t/(1+t²), cos x = (1−t²)/(1+t²), dx = 2dt/(1+t²)</code>），但计算常很繁琐，优先试凑微分或对称性。</p>
+
+<h2 id="s7">例题精解</h2>
+<div class="ex">
+  <div class="q">例 4.7 · 求 ∫ x √(1+x²) dx</div>
+  <div class="sol">令 <code>u = 1+x², du = 2x dx</code>，即 <code>x dx = du/2</code>：
+    <div class="formula">= ½∫u<sup>1/2</sup>du = ½ · (2/3)u<sup>3/2</sup> + C = (1/3)(1+x²)<sup>3/2</sup> + C</div></div>
+  <div class="ans"><b>识别：</b><code>x</code> 是内层的导数的一半 → 第一类换元。</div>
+</div>
+<div class="ex">
+  <div class="q">例 4.8 · 求 ∫ x² ln x dx</div>
+  <div class="sol">「反对幂指三」：对数优先作 u。取 <code>u = ln x, dv = x²dx</code> → <code>du = dx/x, v = x³/3</code>：
+    <div class="formula">= x³/3 · ln x − ∫ (x³/3)(1/x)dx = (x³ ln x)/3 − (1/3)∫x² dx = (x³ ln x)/3 − x³/9 + C</div></div>
+  <div class="ans"><b>答案：x³(3ln x − 1)/9 + C</b>。</div>
+</div>
+<div class="ex">
+  <div class="q">例 4.9 · 求 ∫ dx / (1 + e<sup>x</sup>)</div>
+  <div class="sol"><b>技巧：</b>分子分母同乘 <code>e<sup>−x</sup></code>：<code>∫ e<sup>−x</sup>/(e<sup>−x</sup>+1) dx</code>。注意 <code>(e<sup>−x</sup>+1)′ = −e<sup>−x</sup></code>，故
+    <div class="formula">= −∫ d(e<sup>−x</sup>+1)/(e<sup>−x</sup>+1) = −ln(1 + e<sup>−x</sup>) + C</div>
+    等价地也可写成 <code>x − ln(1+e<sup>x</sup>) + C</code>（两者差常数）。</div>
+  <div class="ans"><b>答案：−ln(1+e<sup>−x</sup>) + C</b>。</div>
+</div>
+
+<h2 id="s8">Python 验证</h2>
+<pre><code># ch04_verify.py —— SymPy 求不定积分，核对结果并验算导数
+import sympy as sp
+x = sp.Symbol('x', positive=True)
+items = [
+  ("2x/(1+x²)", 2*x/(1+x**2)),
+  ("x·√(1+x²)", x*sp.sqrt(1+x**2)),
+  ("x·e^x", x*sp.exp(x)),
+  ("x²·ln x", x**2*sp.log(x)),
+  ("1/(x²−1)", 1/(x**2-1)),
+  ("1/(1+e^x)", 1/(1+sp.exp(x))),
+]
+for name, f in items:
+    F = sp.integrate(f, x)
+    check = sp.simplify(sp.diff(F, x) - f)   # 导数减原式，应为 0
+    print(f"{name:14} -> {F}   [验算差={check}]")</code></pre>
+
+<h2 id="s9">课后习题</h2>
+<details class="exercise"><summary>1. ∫ 3x² cos(x³) dx</summary><div class="ans">凑 <code>d(x³)=3x²dx</code> ⟹ <b>sin(x³) + C</b>。</div></details>
+<details class="exercise"><summary>2. ∫ e<sup>sin x</sup> cos x dx</summary><div class="ans">凑 <code>d(sin x)</code> ⟹ <b>e<sup>sin x</sup> + C</b>。</div></details>
+<details class="exercise"><summary>3. ∫ dx / (x ln x)</summary><div class="ans">凑 <code>d(ln x)/ln x</code> ⟹ <b>ln|ln x| + C</b>。</div></details>
+<details class="exercise"><summary>4. ∫ x sin x dx</summary><div class="ans">u=x, dv=sin x dx ⟹ <b>−x cos x + sin x + C</b>。</div></details>
+<details class="exercise"><summary>5. ∫ arctan x dx</summary><div class="ans">u=arctan x, dv=dx ⟹ <b>x arctan x − ½ln(1+x²) + C</b>。</div></details>
+<details class="exercise"><summary>6. ∫ dx / √(x² + 4)</summary><div class="ans">令 x=2tan t，或用公式 <code>∫dx/√(x²+a²) = ln|x+√(x²+a²)| + C</code> ⟹ <b>ln|x + √(x²+4)| + C</b>（常数差 ln2 已并入 C）。</div></details>
+<details class="exercise"><summary>7. ∫ dx / [x(x²+1)]</summary><div class="ans"><code>1/[x(x²+1)] = 1/x − x/(x²+1)</code> ⟹ <b>ln|x| − ½ln(x²+1) + C</b>。</div></details>
+<details class="exercise"><summary>8. 求 ∫ x e<sup>−x</sup> dx，并用求导验算</summary><div class="ans">u=x, dv=e<sup>−x</sup>dx ⟹ <code>−x e<sup>−x</sup> − e<sup>−x</sup> + C = −(x+1)e<sup>−x</sup> + C</code>。验算：<code>[−(x+1)e<sup>−x</sup>]′ = −e<sup>−x</sup> + (x+1)e<sup>−x</sup> = x e<sup>−x</sup></code> ✓。</div></details>
+
+<label class="chk"><input type="checkbox" data-ch="ch04"> 本章已学完（含习题动手做过）</label>
+
+<div class="pager">
+  <a href="ch03_application.html">← 第 3 章 中值定理与导数应用</a>
+  <a href="ch05_definite.html">下一章：定积分及其应用 →</a>
+</div>
+<div class="footer">第 4 章 · 不定积分 · 进度保存在本机浏览器</div>
+</main>
+</div>
+<script>
+var K='math-course-progress-v1', s={}; try{s=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+function upd(){
+  var n=0; document.querySelectorAll('.chk input').forEach(function(c){if(c.checked)n++;});
+  document.getElementById('cnt').textContent=n+' / 5';
+  document.getElementById('bar').style.width=(n/5*100)+'%';
+  var o={}; document.querySelectorAll('.chk input').forEach(function(c){o[c.dataset.ch]=c.checked;});
+  try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}
+}
+document.querySelectorAll('.chk input').forEach(function(c){c.checked=!!s[c.dataset.ch];c.onchange=upd;});
+upd();
+</script>
+</body>
+</html>
