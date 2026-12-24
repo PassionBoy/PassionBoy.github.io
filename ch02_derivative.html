@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>第 2 章 导数与微分 · 高等数学详尽讲义</title>
+<link rel="stylesheet" href="style.css">
+<script src="password.js"></script>
+<script src="gate.js"></script>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand"><a href="index.html">高等数学详尽讲义</a></div>
+  <div class="brand-sub">Vol.1 单变量微积分</div>
+  <div class="prog">章节进度 <b id="cnt">0 / 5</b><div class="bar"><i id="bar"></i></div></div>
+  <div class="grp">第一卷 · 单变量微积分</div>
+  <a href="index.html">课程总目录</a>
+  <a href="ch01_limit.html">第 1 章 函数与极限</a>
+  <a href="ch02_derivative.html" class="active">第 2 章 导数与微分</a>
+  <a href="ch03_application.html">第 3 章 中值定理与导数应用</a>
+  <a href="ch04_indefinite.html">第 4 章 不定积分</a>
+  <a href="ch05_definite.html">第 5 章 定积分及其应用</a>
+  <div class="grp">本章目录</div>
+  <a href="#s1" class="sub">2.1 导数的定义</a>
+  <a href="#s2" class="sub">2.2 可导与连续</a>
+  <a href="#s3" class="sub">2.3 求导法则与公式推导</a>
+  <a href="#s4" class="sub">2.4 高阶导数</a>
+  <a href="#s5" class="sub">2.5 隐函数与参数方程</a>
+  <a href="#s6" class="sub">2.6 微分与线性近似</a>
+  <a href="#s7" class="sub">例题精解</a>
+  <a href="#s8" class="sub">Python 验证</a>
+  <a href="#s9" class="sub">课后习题</a>
+</nav>
+<main>
+<div class="crumb"><a href="index.html">总目录</a> / 第 2 章</div>
+<div class="hero">
+  <div class="kicker">CHAPTER 02</div>
+  <h1>导数与微分</h1>
+  <p>导数是"瞬时变化率"的精确化，也是全书计算的核心技能。本章所有公式都给出推导，不留黑箱。</p>
+</div>
+
+<h2 id="s1">2.1 导数的定义</h2>
+<div class="box def">
+  <div class="k">定义 2.1 · 导数</div>
+  <p>设 <code>y = f(x)</code> 在 <code>x₀</code> 某邻域有定义。当自变量增量 <code>Δx → 0</code> 时，若函数增量之比
+    <div class="formula">lim<sub>Δx→0</sub> Δy/Δx = lim<sub>Δx→0</sub> [f(x₀+Δx) − f(x₀)] / Δx</div>
+    存在，则称 <code>f</code> 在 <code>x₀</code> <b>可导</b>，此极限值称<b>导数</b>，记作 <code>f′(x₀)</code> 或 <code>dy/dx|<sub>x=x₀</sub></code>。</p>
+</div>
+<h3>三种等价写法（都要认得）</h3>
+<div class="formula">
+  f′(x₀) = lim<sub>h→0</sub> [f(x₀+h) − f(x₀)] / h = lim<sub>x→x₀</sub> [f(x) − f(x₀)] / (x − x₀)
+</div>
+<h3>左导数与右导数</h3>
+<p><code>f′₋(x₀) = lim<sub>h→0⁻</sub> [f(x₀+h)−f(x₀)]/h</code>，<code>f′₊(x₀) = lim<sub>h→0⁺</sub> [...]</code>。<b>在 x₀ 可导 ⟺ 左导数 = 右导数</b>。分段函数在分界点必须用这条检验。</p>
+<div class="box intu">
+  <div class="k">两个意义，一张图</div>
+  <p><b>几何意义</b>：曲线 <code>y=f(x)</code> 在点 <code>(x₀, f(x₀))</code> 处<b>切线的斜率</b>。割线斜率 <code>Δy/Δx</code> 在 Δx→0 时趋向切线斜率。</p>
+  <p><b>物理意义</b>：若 <code>s(t)</code> 是位移，则 <code>s′(t₀)</code> 是 <code>t₀</code> 时刻的<b>瞬时速度</b>；<code>v′(t₀)</code> 是瞬时加速度。</p>
+  <p>由点斜式得<b>切线方程</b>：<code>y − f(x₀) = f′(x₀)(x − x₀)</code>；<b>法线方程</b>：<code>y − f(x₀) = −[1/f′(x₀)](x − x₀)</code>（f′(x₀)≠0）。</p>
+</div>
+<div class="ex">
+  <div class="q">例 2.1 · 用定义求 f(x) = √x 在 x=4 的导数，并写切线方程</div>
+  <div class="sol"><code>f′(4) = lim<sub>h→0</sub> (√(4+h) − 2)/h</code>，分子有理化：
+    <div class="formula">= lim<sub>h→0</sub> [(4+h) − 4] / [h(√(4+h)+2)] = lim<sub>h→0</sub> 1/(√(4+h)+2) = 1/4</div></div>
+  <div class="sol">切线：<code>y − 2 = (1/4)(x − 4)</code>，即 <code>y = x/4 + 1</code>。</div>
+  <div class="ans"><b>答案：f′(4) = 1/4，切线 y = x/4 + 1</b>。一般地 <code>(√x)′ = 1/(2√x)</code>。</div>
+</div>
+
+<h2 id="s2">2.2 可导与连续的关系</h2>
+<div class="box thm">
+  <div class="k">定理 2.1</div>
+  <p>若 <code>f</code> 在 <code>x₀</code> 可导，则 <code>f</code> 在 <code>x₀</code> 必连续。</p>
+  <div class="proof"><b>证明：</b>由可导，<code>lim<sub>Δx→0</sub> Δy/Δx = f′(x₀)</code> 存在。于是
+    <div class="formula">lim<sub>Δx→0</sub> Δy = lim<sub>Δx→0</sub> (Δy/Δx) · Δx = f′(x₀) · 0 = 0</div>
+    Δy→0 即连续。∎</div>
+</div>
+<div class="box warn">
+  <div class="k">逆命题不成立！</div>
+  <p><b>连续不一定可导</b>。经典反例 <code>f(x) = |x|</code> 在 x=0：连续，但 <code>f′₋(0) = −1</code>，<code>f′₊(0) = +1</code>，不相等，故不可导（图像有个尖角）。更极端：<code>x<sup>1/3</sup></code> 在 x=0 有竖直切线（导数 ∞），<code>x·sin(1/x)</code> 补充 f(0)=0 后在 0 连续但差商极限振荡不存在。</p>
+  <p><b>记忆：可导 ⟹ 连续 ⟹ 极限存在；反过来都不成立。</b></p>
+</div>
+
+<h2 id="s3">2.3 求导法则与基本公式推导</h2>
+<h3>求导四则法则</h3>
+<div class="formula">
+  (u ± v)′ = u′ ± v′ &nbsp;|&nbsp; (uv)′ = u′v + uv′ &nbsp;|&nbsp; (u/v)′ = (u′v − uv′)/v² (v ≠ 0)
+</div>
+<p class="mini">乘积法则的证明思路：<code>Δ(uv) = (u+Δu)(v+Δv) − uv = v·Δu + u·Δv + Δu·Δv</code>，除以 Δx 取极限，最后一项 <code>(Δu/Δx)·Δv → u′·0 = 0</code>。</p>
+<div class="box thm">
+  <div class="k">定理 2.2 · 复合函数求导（链式法则）</div>
+  <p>若 <code>u = g(x)</code> 在 x 可导，<code>y = f(u)</code> 在对应 u 可导，则
+    <div class="formula">dy/dx = f′(u) · g′(x) &nbsp;或写作&nbsp; dy/dx = (dy/du)·(du/dx)</div>
+  </p>
+  <div class="proof"><b>证明思路：</b><code>Δy/Δx = (Δy/Δu)·(Δu/Δx)</code>。当 Δx→0 时 Δu→0（因 g 连续），所以 <code>Δy/Δu → f′(u)</code>、<code>Δu/Δx → g′(x)</code>，相乘即可。严格处理 Δu=0 的情形需用增量定义补一下，但不影响理解。</div>
+</div>
+<p><b>Java 直觉：</b>链式法则就是"嵌套调用的变化率相乘"。<code>sin(x²)</code>：内层 <code>x²</code> 变化 1 单位，外层 <code>sin</code> 按 <code>cos(x²)</code> 倍放大，内层自己又以 <code>2x</code> 倍变化 → 总倍率 <code>cos(x²)·2x</code>。</p>
+
+<h3>基本初等函数求导公式（逐个推导）</h3>
+<table>
+  <tr><th>函数</th><th>导数</th><th>推导要点</th></tr>
+  <tr><td><code>C</code></td><td>0</td><td>常数增量为 0</td></tr>
+  <tr><td><code>x<sup>n</sup></code></td><td><code>n x<sup>n−1</sup></code></td><td>二项式展开 <code>(x+h)<sup>n</sup> = x<sup>n</sup> + n x<sup>n−1</sup>h + o(h)</code></td></tr>
+  <tr><td><code>sin x</code></td><td><code>cos x</code></td><td>和差化积：<code>sin(x+h)−sin x = 2 cos(x+h/2) sin(h/2)</code>，除以 h 取极限，用 <code>sin(h/2)/(h/2)→1</code></td></tr>
+  <tr><td><code>cos x</code></td><td><code>−sin x</code></td><td>同理，或由 <code>cos x = sin(π/2 − x)</code> 链式求导</td></tr>
+  <tr><td><code>tan x</code></td><td><code>sec²x = 1/cos²x</code></td><td>商法则：<code>(sin/cos)′ = (cos²+sin²)/cos² = 1/cos²</code></td></tr>
+  <tr><td><code>a<sup>x</sup></code></td><td><code>a<sup>x</sup> ln a</code></td><td><code>(a<sup>h</sup>−1)/h → ln a</code>（e 的定义推广）</td></tr>
+  <tr><td><code>e<sup>x</sup></code></td><td><code>e<sup>x</sup></code></td><td>上一条令 a=e，ln e=1 —— <b>e 的唯一性就来自"导数等于自身"</b></td></tr>
+  <tr><td><code>log<sub>a</sub>x</code></td><td><code>1/(x ln a)</code></td><td>反函数求导（见下）</td></tr>
+  <tr><td><code>ln x</code></td><td><code>1/x</code></td><td>令 <code>y=ln x ⟹ e<sup>y</sup>=x</code>，两边对 x 求导：<code>e<sup>y</sup>y′=1 ⟹ y′=1/x</code></td></tr>
+  <tr><td><code>arcsin x</code></td><td><code>1/√(1−x²)</code></td><td><code>sin y = x ⟹ cos y · y′ = 1</code>，<code>cos y = √(1−x²)</code></td></tr>
+  <tr><td><code>arctan x</code></td><td><code>1/(1+x²)</code></td><td><code>tan y = x ⟹ sec²y · y′ = 1</code>，<code>sec²y = 1+tan²y = 1+x²</code></td></tr>
+</table>
+<div class="box tip">
+  <div class="k">反函数求导公式</div>
+  <p>若 <code>y = f(x)</code> 可导且 <code>f′(x) ≠ 0</code>，则反函数 <code>x = f⁻¹(y)</code> 的导数为 <code>dx/dy = 1 / (dy/dx)</code>。直觉：互为逆操作，变化率互为倒数。上面 ln x、arcsin x、arctan x 全由这一条推出。</p>
+</div>
+<div class="ex">
+  <div class="q">例 2.2 · 求 y = ln(1 + x²) 的导数</div>
+  <div class="sol">外层 <code>ln u → 1/u</code>，内层 <code>u = 1+x² → 2x</code>。链式法则：
+    <div class="formula">y′ = 1/(1+x²) · 2x = 2x/(1+x²)</div></div>
+  <div class="ans"><b>易错点：</b>别漏掉内层导数 <code>2x</code>。凡是"括号里不是光秃秃的 x"，都要乘内层导数。</div>
+</div>
+<div class="ex">
+  <div class="q">例 2.3 · 求 y = x·e<sup>2x</sup> 的导数</div>
+  <div class="sol">乘积法则 + 链式法则：
+    <div class="formula">y′ = (x)′·e<sup>2x</sup> + x·(e<sup>2x</sup>)′ = e<sup>2x</sup> + x·e<sup>2x</sup>·2 = e<sup>2x</sup>(1 + 2x)</div></div>
+  <div class="ans"><b>答案：e<sup>2x</sup>(1+2x)</b>。求导后尽量提取公因式，方便后面找驻点。</div>
+</div>
+
+<h2 id="s4">2.4 高阶导数</h2>
+<p><code>y′, y″, y‴, y<sup>(4)</sup>, ..., y<sup>(n)</sup></code> 依次叫一阶、二阶、三阶、n 阶导数。物理上：<code>s′=v</code>（速度），<code>s″=a</code>（加速度），<code>s‴=jerk</code>（加加速度）。</p>
+<div class="formula">
+  (e<sup>x</sup>)<sup>(n)</sup> = e<sup>x</sup> &nbsp;|&nbsp; (sin x)<sup>(n)</sup> = sin(x + nπ/2) &nbsp;|&nbsp; (x<sup>n</sup>)<sup>(n)</sup> = n! &nbsp;|&nbsp; (ln x)<sup>(n)</sup> = (−1)<sup>n−1</sup>(n−1)!/x<sup>n</sup>
+</div>
+<p><b>莱布尼茨公式</b>（乘积的 n 阶导数，形式与二项式定理完全一样）：</p>
+<div class="formula">(uv)<sup>(n)</sup> = Σ<sub>k=0</sub><sup>n</sup> C<sub>n</sub><sup>k</sup> u<sup>(k)</sup> v<sup>(n−k)</sup></div>
+
+<h2 id="s5">2.5 隐函数与参数方程求导</h2>
+<h3>隐函数求导</h3>
+<p>当 <code>y</code> 不能显式解出时（如 <code>x² + y² = 1</code>），把 <code>y</code> 看作 <code>x</code> 的函数，<b>两边同时对 x 求导，遇到 y 就用链式法则乘 y′</b>，再解出 <code>y′</code>。</p>
+<div class="ex">
+  <div class="q">例 2.4 · 求圆 x² + y² = 1 上点 (1/2, √3/2) 处的切线斜率</div>
+  <div class="sol">两边对 x 求导：<code>2x + 2y·y′ = 0 ⟹ y′ = −x/y</code>。</div>
+  <div class="sol">代入点：<code>y′ = −(1/2)/(√3/2) = −1/√3 = −√3/3</code>。</div>
+  <div class="ans"><b>答案：−√3/3</b>。注意这正好是半径斜率的负倒数——切线垂直于半径，几何完全自洽。</div>
+</div>
+<h3>参数方程求导</h3>
+<p>若 <code>x = φ(t), y = ψ(t)</code>，且 <code>φ′(t) ≠ 0</code>，则</p>
+<div class="formula">dy/dx = (dy/dt) / (dx/dt) = ψ′(t) / φ′(t)</div>
+<div class="ex">
+  <div class="q">例 2.5 · 椭圆 x = a cos t, y = b sin t，求 dy/dx</div>
+  <div class="sol"><code>dx/dt = −a sin t</code>，<code>dy/dt = b cos t</code>，故 <code>dy/dx = b cos t / (−a sin t) = −(b/a) cot t</code>。</div>
+  <div class="ans"><b>二阶导数易错：</b><code>d²y/dx² = d(dy/dx)/dx = [d(dy/dx)/dt] / (dx/dt)</code>，<b>不能再忘除一次 dx/dt</b>。</div>
+</div>
+
+<h2 id="s6">2.6 微分与线性近似</h2>
+<div class="box def">
+  <div class="k">定义 2.2 · 微分</div>
+  <p>若 <code>Δy = f(x₀+Δx) − f(x₀) = A·Δx + o(Δx)</code>（Δx→0），则称 <code>f</code> 在 <code>x₀</code> <b>可微</b>，线性主部 <code>A·Δx</code> 称<b>微分</b>，记作 <code>dy = A dx</code>。</p>
+  <p>对一元函数：<b>可微 ⟺ 可导</b>，且 <code>A = f′(x₀)</code>，所以 <code>dy = f′(x) dx</code>。</p>
+</div>
+<div class="box intu">
+  <div class="k">微分的实用价值：用切线代替曲线</div>
+  <p>当 <code>|Δx|</code> 很小时，<code>f(x₀+Δx) ≈ f(x₀) + f′(x₀)Δx</code>（<b>线性近似</b>）。这就是工程里"局部线性化"的思想，也是后面泰勒公式的一阶版本。</p>
+  <p><b>误差估计</b>：<code>|Δy − dy|</code> 是比 Δx 更高阶的小量。例如估算 <code>√4.01 ≈ 2 + (1/4)(0.01) = 2.0025</code>（真值 2.002498...，误差约 2×10⁻⁶）。</p>
+</div>
+
+<h2 id="s7">例题精解</h2>
+<div class="ex">
+  <div class="q">例 2.6 · 求 y = x<sup>sin x</sup> 的导数（幂指函数）</div>
+  <div class="sol"><b>对数求导法：</b>两边取 ln：<code>ln y = sin x · ln x</code>。</div>
+  <div class="sol">两边对 x 求导：<code>y′/y = cos x · ln x + sin x · (1/x)</code>，故
+    <div class="formula">y′ = x<sup>sin x</sup> [cos x · ln x + (sin x)/x]</div></div>
+  <div class="ans"><b>通用套路：</b><code>u(x)<sup>v(x)</sup></code> 型（底数和指数都含 x）一律先取对数；既不能用幂函数公式也不能用指数函数公式。</div>
+</div>
+<div class="ex">
+  <div class="q">例 2.7 · 设 f(x) = { x² sin(1/x), x≠0；0, x=0 }，求 f′(0)</div>
+  <div class="sol"><b>不能直接用公式</b>（在 0 处是分段点），必须用定义：
+    <div class="formula">f′(0) = lim<sub>h→0</sub> [f(h) − f(0)]/h = lim<sub>h→0</sub> [h² sin(1/h)]/h = lim<sub>h→0</sub> h·sin(1/h) = 0</div>
+    （有界 × 无穷小 = 无穷小）</div>
+  <div class="ans"><b>答案：f′(0) = 0</b>。这个例子更狠：它在 0 可导，但导函数 <code>f′(x) = 2x sin(1/x) − cos(1/x)</code> 在 x→0 时<b>不连续</b>。说明"可导"不保证"导函数连续"。</div>
+</div>
+<div class="ex">
+  <div class="q">例 2.8 · 求曲线 y = x³ − 3x 上与 x 轴平行的切线</div>
+  <div class="sol">与 x 轴平行 ⟹ 斜率为 0 ⟹ <code>y′ = 3x² − 3 = 0 ⟹ x = ±1</code>。</div>
+  <div class="sol">代入：<code>(1, −2)</code> 与 <code>(−1, 2)</code>。</div>
+  <div class="ans"><b>答案：两条切线 y = −2 与 y = 2</b>。</div>
+</div>
+
+<h2 id="s8">Python 验证</h2>
+<pre><code># ch02_verify.py
+import sympy as sp
+x = sp.Symbol('x')
+F = {
+  "√x": sp.sqrt(x), "ln(1+x²)": sp.log(1+x**2),
+  "x·e^(2x)": x*sp.exp(2*x), "x^sin x": x**sp.sin(x),
+  "sin(x²)": sp.sin(x**2)
+}
+for name, f in F.items():
+    print(f"{name:12} -> 导数 = {sp.simplify(sp.diff(f, x))}")
+
+# 数值验证割线斜率 → 导数
+f = lambda t: t**2
+for h in [0.1, 0.01, 0.001, 0.0001]:
+    print(f"h={h:<8} 割线斜率 = {(f(1+h)-f(1))/h:.6f}  (真值 2)")
+
+# 隐函数 x²+y²=1 在 (1/2, √3/2) 的斜率
+y = sp.Function('y')
+sol = sp.dsolve(sp.Eq(sp.diff(x**2 + y(x)**2, x), 0), y(x))  # 仅作演示
+print("隐函数导数（手算核对）: -x/y =", -(sp.Rational(1,2))/(sp.sqrt(3)/2))</code></pre>
+
+<h2 id="s9">课后习题</h2>
+<details class="exercise"><summary>1. 用定义求 f(x) = 1/x 在 x=2 的导数</summary><div class="ans">lim<sub>h→0</sub> [1/(2+h) − 1/2]/h = lim [−h/(2(2+h))]/h = −1/4。∎</div></details>
+<details class="exercise"><summary>2. 求 y = (3x+2)⁵ 的导数</summary><div class="ans">链式：5(3x+2)⁴ · 3 = <b>15(3x+2)⁴</b>。</div></details>
+<details class="exercise"><summary>3. 求 y = e<sup>x</sup> cos x 的导数</summary><div class="ans">乘积：e<sup>x</sup>cos x − e<sup>x</sup>sin x = <b>e<sup>x</sup>(cos x − sin x)</b>。</div></details>
+<details class="exercise"><summary>4. 求 y = arctan(x²) 的导数</summary><div class="ans">1/(1+(x²)²) · 2x = <b>2x/(1+x⁴)</b>。</div></details>
+<details class="exercise"><summary>5. 求 y = x³ + y³ = 6xy 所确定隐函数的 dy/dx</summary><div class="ans">两边求导：3x² + 3y²y′ = 6y + 6xy′ ⟹ y′(3y²−6x) = 6y−3x² ⟹ <b>y′ = (2y − x²)/(y² − 2x)</b>。</div></details>
+<details class="exercise"><summary>6. f(x) = { x², x≤1；2x−1, x&gt;1 }，讨论 x=1 处连续性与可导性</summary><div class="ans">f(1)=1；左极限 1，右极限 1 → 连续。左导数 2，右导数 2 → <b>可导且 f′(1)=2</b>。（若右段改成 3x−2，则连续但左右导数 2 与 3 不等，不可导。）</div></details>
+<details class="exercise"><summary>7. 求 y = (ln x)<sup>x</sup> 的导数</summary><div class="ans">取 ln：ln y = x ln(ln x) ⟹ y′/y = ln(ln x) + x · (1/ln x)(1/x) = ln(ln x) + 1/ln x。故 <b>y′ = (ln x)<sup>x</sup>[ln(ln x) + 1/ln x]</b>。</div></details>
+<details class="exercise"><summary>8. 用线性近似估算 ∛8.03</summary><div class="ans">取 f(x)=x<sup>1/3</sup>，x₀=8，Δx=0.03；f(8)=2，f′(8)=1/(3·8<sup>2/3</sup>)=1/12。故 ∛8.03 ≈ 2 + (1/12)(0.03) = <b>2.0025</b>。（真值 ≈ 2.002496）</div></details>
+
+<label class="chk"><input type="checkbox" data-ch="ch02"> 本章已学完（含习题动手做过）</label>
+
+<div class="pager">
+  <a href="ch01_limit.html">← 第 1 章 函数与极限</a>
+  <a href="ch03_application.html">下一章：中值定理与导数应用 →</a>
+</div>
+<div class="footer">第 2 章 · 导数与微分 · 进度保存在本机浏览器</div>
+</main>
+</div>
+<script>
+var K='math-course-progress-v1', s={}; try{s=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+function upd(){
+  var n=0; document.querySelectorAll('.chk input').forEach(function(c){if(c.checked)n++;});
+  document.getElementById('cnt').textContent=n+' / 5';
+  document.getElementById('bar').style.width=(n/5*100)+'%';
+  var o={}; document.querySelectorAll('.chk input').forEach(function(c){o[c.dataset.ch]=c.checked;});
+  try{localStorage.setItem(K,JSON.stringify(o));}catch(e){}
+}
+document.querySelectorAll('.chk input').forEach(function(c){c.checked=!!s[c.dataset.ch];c.onchange=upd;});
+upd();
+</script>
+</body>
+</html>
